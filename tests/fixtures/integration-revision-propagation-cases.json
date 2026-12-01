@@ -1,0 +1,20 @@
+{
+  "fixture_version": "1.0.0",
+  "step": 36,
+  "title": "Integration Revision Propagation and Change-Isolation Cases",
+  "cases": [
+    { "id": "irp-01", "scenario": "Screenplay action in SCN-001 revised (v1.0 -> v1.1)", "affected": ["SCN-001", "SHT-001", "SHT-002", "PRM-001", "PRM-002"], "unaffected": ["SCN-002", "SHT-003", "PRM-003"], "approval_required": true, "execution_mode": "automated" },
+    { "id": "irp-02", "scenario": "Approved CHAR-001 appearance revision propagates to all CHAR-001 shots & prompts", "affected": ["SHT-001", "SHT-002", "SHT-003", "PRM-001", "PRM-002", "PRM-003"], "unaffected": [], "approval_required": true, "execution_mode": "automated" },
+    { "id": "irp-03", "scenario": "LOC-001 Transmitter Bay spatial layout change flags SCN-002 / SHT-003 only", "affected": ["SCN-002", "SHT-003", "PRM-003"], "unaffected": ["SHT-001", "SHT-002", "PRM-001", "PRM-002"], "approval_required": true, "execution_mode": "automated" },
+    { "id": "irp-04", "scenario": "PROP-001 state change flags SCN-001 shots and HND-001", "affected": ["SHT-001", "SHT-002", "HND-001"], "unaffected": ["SHT-003"], "approval_required": false, "execution_mode": "automated" },
+    { "id": "irp-05", "scenario": "SHT-002 camera movement revised without changing CHAR-001 canon", "affected": ["SHT-002", "PRM-002", "HND-001"], "unaffected": ["CHAR-001", "SHT-001", "SHT-003"], "approval_required": false, "execution_mode": "automated" },
+    { "id": "irp-06", "scenario": "PRM-001 wording revised (v1.0 -> v1.1); RUN-001 keeps historical v1.0 link", "affected": ["PRM-001"], "unaffected": ["RUN-001", "SHT-002", "SHT-003"], "approval_required": false, "execution_mode": "automated" },
+    { "id": "irp-07", "scenario": "Selected candidate CND-001 replaced in EDT-001; flags HND-001 & finishing", "affected": ["EDT-001", "HND-001", "PKG-001"], "unaffected": ["SCN-001", "SHT-001"], "approval_required": false, "execution_mode": "automated" },
+    { "id": "irp-08", "scenario": "EDT-001 sequence reordered after AUD-001 cues planned", "affected": ["EDT-001", "AUD-001", "PKG-001"], "unaffected": ["CHAR-001", "LOC-001"], "approval_required": false, "execution_mode": "automated" },
+    { "id": "irp-09", "scenario": "LOOK-001 scene variation updated for SCN-002 only", "affected": ["SHT-003", "PKG-001"], "unaffected": ["SHT-001", "SHT-002", "AUD-001"], "approval_required": true, "execution_mode": "automated" },
+    { "id": "irp-10", "scenario": "Unapproved canon-affecting proposal blocked from propagating to downstream prompts", "affected": [], "unaffected": ["PRM-001", "PRM-002", "PRM-003"], "approval_required": true, "blocked_until_approved": true, "execution_mode": "automated" },
+    { "id": "irp-11", "scenario": "Approved canon revision transitions AWAITING_APPROVAL -> COMPLETE and flags stale artifacts", "affected": ["SHT-001", "PRM-001"], "unaffected": ["SHT-003"], "approval_required": true, "execution_mode": "automated" },
+    { "id": "irp-12", "scenario": "Targeted recovery after SHT-002 defect does not reset unrelated SHT-001 or SHT-003", "affected": ["SHT-002", "PRM-002"], "unaffected": ["SHT-001", "SHT-003", "PRM-001", "PRM-003"], "approval_required": false, "execution_mode": "automated" }
+  ]
+}
+

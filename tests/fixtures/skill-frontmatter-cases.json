@@ -1,0 +1,240 @@
+{
+  "$schema_target": "../../schemas/skill-frontmatter.schema.json",
+  "spec_verified_date": "2026-11-30",
+  "cases": [
+    {
+      "id": "case-01-valid-minimal",
+      "title": "Valid minimal skill",
+      "frontmatter": {
+        "name": "cineforge-director",
+        "description": "Develop short dramas and films from raw ideas or existing scripts into screenplays, asset registries, continuity ledgers, shot lists, and Google Flow prompts. Use when planning or producing a film or AI video project."
+      },
+      "context": {
+        "directory_name": "cineforge-director",
+        "referenced_paths_exist": true
+      },
+      "expected_schema_outcome": "PASS",
+      "expected_overall_outcome": "PASS",
+      "validation_layer": "schema_validation",
+      "reason": "Both required fields (name, description) satisfy all format, length, and semantic requirements."
+    },
+    {
+      "id": "case-02-valid-with-optional-metadata",
+      "title": "Valid skill with documented optional metadata",
+      "frontmatter": {
+        "name": "cineforge-director",
+        "description": "Develop short dramas and films into screenplays, production bibles, continuity ledgers, and Google Flow prompts. Use when creating or revising film and AI video projects.",
+        "license": "Apache-2.0",
+        "compatibility": "Requires a Markdown-capable agent host with file reading tools.",
+        "metadata": {
+          "author": "cineforge-team",
+          "version": "1.0.0"
+        }
+      },
+      "context": {
+        "directory_name": "cineforge-director",
+        "referenced_paths_exist": true
+      },
+      "expected_schema_outcome": "PASS",
+      "expected_overall_outcome": "PASS",
+      "validation_layer": "schema_validation",
+      "reason": "Required fields and optional license, compatibility, and string-to-string metadata mapping are all valid."
+    },
+    {
+      "id": "case-03-missing-name",
+      "title": "Missing required name field",
+      "frontmatter": {
+        "description": "Develop films and Google Flow prompts. Use when creating short dramas."
+      },
+      "expected_schema_outcome": "FAIL",
+      "expected_overall_outcome": "FAIL",
+      "validation_layer": "schema_validation",
+      "reason": "Required property 'name' is missing."
+    },
+    {
+      "id": "case-04-missing-description",
+      "title": "Missing required description field",
+      "frontmatter": {
+        "name": "cineforge-director"
+      },
+      "expected_schema_outcome": "FAIL",
+      "expected_overall_outcome": "FAIL",
+      "validation_layer": "schema_validation",
+      "reason": "Required property 'description' is missing."
+    },
+    {
+      "id": "case-05-invalid-name-uppercase",
+      "title": "Invalid identifier containing uppercase characters",
+      "frontmatter": {
+        "name": "CineForge-Director",
+        "description": "Develop films and Google Flow prompts. Use when creating short dramas."
+      },
+      "expected_schema_outcome": "FAIL",
+      "expected_overall_outcome": "FAIL",
+      "validation_layer": "schema_validation",
+      "reason": "'name' violates lowercase alphanumeric + hyphen pattern."
+    },
+    {
+      "id": "case-06-invalid-name-leading-or-trailing-hyphen",
+      "title": "Identifier beginning or ending with a hyphen",
+      "frontmatter": {
+        "name": "-cineforge-director-",
+        "description": "Develop films and Google Flow prompts. Use when creating short dramas."
+      },
+      "expected_schema_outcome": "FAIL",
+      "expected_overall_outcome": "FAIL",
+      "validation_layer": "schema_validation",
+      "reason": "'name' must not start or end with a hyphen."
+    },
+    {
+      "id": "case-07-invalid-name-consecutive-hyphens",
+      "title": "Identifier containing consecutive hyphens",
+      "frontmatter": {
+        "name": "cineforge--director",
+        "description": "Develop films and Google Flow prompts. Use when creating short dramas."
+      },
+      "expected_schema_outcome": "FAIL",
+      "expected_overall_outcome": "FAIL",
+      "validation_layer": "schema_validation",
+      "reason": "'name' must not contain consecutive hyphens ('--')."
+    },
+    {
+      "id": "case-08-invalid-name-too-long",
+      "title": "Identifier exceeding 64-character limit",
+      "frontmatter": {
+        "name": "cineforge-director-super-extended-identifier-name-exceeding-sixty-four-chars",
+        "description": "Develop films and Google Flow prompts. Use when creating short dramas."
+      },
+      "expected_schema_outcome": "FAIL",
+      "expected_overall_outcome": "FAIL",
+      "validation_layer": "schema_validation",
+      "reason": "'name' exceeds maxLength of 64 characters (76 chars)."
+    },
+    {
+      "id": "case-09a-empty-description",
+      "title": "Whitespace-only description",
+      "frontmatter": {
+        "name": "cineforge-director",
+        "description": "   "
+      },
+      "expected_schema_outcome": "FAIL",
+      "expected_overall_outcome": "FAIL",
+      "validation_layer": "schema_validation",
+      "reason": "'description' contains only whitespace and fails non-empty pattern '\\S'."
+    },
+    {
+      "id": "case-09b-overlong-description",
+      "title": "Description exceeding 1024-character limit",
+      "frontmatter": {
+        "name": "cineforge-director",
+        "description": "Develop short dramas and films. Use when creating film projects. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Extra padding text to ensure this string clearly exceeds one thousand and twenty four characters in total length for schema testing."
+      },
+      "expected_schema_outcome": "FAIL",
+      "expected_overall_outcome": "FAIL",
+      "validation_layer": "schema_validation",
+      "reason": "'description' exceeds maxLength of 1024 characters."
+    },
+    {
+      "id": "case-10-compatibility-too-long",
+      "title": "Compatibility value exceeding 500-character limit",
+      "frontmatter": {
+        "name": "cineforge-director",
+        "description": "Develop films and Google Flow prompts. Use when creating short dramas.",
+        "compatibility": "Requires a compatible agent host with file tools and web search. Additional redundant environment notes repeated to exceed five hundred characters: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Extra characters to push past 500."
+      },
+      "expected_schema_outcome": "FAIL",
+      "expected_overall_outcome": "FAIL",
+      "validation_layer": "schema_validation",
+      "reason": "'compatibility' exceeds maxLength of 500 characters."
+    },
+    {
+      "id": "case-11-malformed-metadata-non-string-value",
+      "title": "Malformed metadata mapping with non-string value",
+      "frontmatter": {
+        "name": "cineforge-director",
+        "description": "Develop films and Google Flow prompts. Use when creating short dramas.",
+        "metadata": {
+          "author": "cineforge-team",
+          "version": 1.0
+        }
+      },
+      "expected_schema_outcome": "FAIL",
+      "expected_overall_outcome": "FAIL",
+      "validation_layer": "schema_validation",
+      "reason": "'metadata.version' is a number instead of a string; agentskills.io requires string values."
+    },
+    {
+      "id": "case-12-experimental-allowed-tools",
+      "title": "Experimental allowed-tools field present",
+      "frontmatter": {
+        "name": "cineforge-director",
+        "description": "Develop films and Google Flow prompts. Use when creating short dramas.",
+        "allowed-tools": "read_file search_web"
+      },
+      "expected_schema_outcome": "PASS",
+      "expected_overall_outcome": "WARNING",
+      "validation_layer": "compatibility_review",
+      "reason": "Structurally valid per schema, but 'allowed-tools' is experimental and runtime support/enforcement varies by agent host."
+    },
+    {
+      "id": "case-13-unknown-host-specific-field",
+      "title": "Unknown or host-specific extension field",
+      "frontmatter": {
+        "name": "cineforge-director",
+        "description": "Develop films and Google Flow prompts. Use when creating short dramas.",
+        "x-host-priority": "high"
+      },
+      "expected_schema_outcome": "PASS",
+      "expected_overall_outcome": "WARNING",
+      "validation_layer": "compatibility_review",
+      "reason": "Schema permits extension fields so valid host-specific packages are not falsely rejected, but unknown fields require compatibility review."
+    },
+    {
+      "id": "case-14-directory-name-mismatch",
+      "title": "Directory name does not match declared identifier",
+      "frontmatter": {
+        "name": "cineforge-director",
+        "description": "Develop films and Google Flow prompts. Use when creating short dramas."
+      },
+      "context": {
+        "directory_name": "my-film-skill"
+      },
+      "expected_schema_outcome": "PASS",
+      "expected_overall_outcome": "FAIL",
+      "validation_layer": "structural_validation",
+      "reason": "Frontmatter object passes JSON Schema, but structural validation fails because directory 'my-film-skill' != 'cineforge-director'."
+    },
+    {
+      "id": "case-15-vague-description-semantic-warning",
+      "title": "Structurally valid description too vague for activation",
+      "frontmatter": {
+        "name": "cineforge-director",
+        "description": "Helps with movies."
+      },
+      "expected_schema_outcome": "PASS",
+      "expected_overall_outcome": "WARNING",
+      "validation_layer": "semantic_review",
+      "reason": "Satisfies JSON Schema (non-empty <= 1024 chars), so not schema-invalid, but fails semantic review for lacking clear capabilities and activation triggers."
+    },
+    {
+      "id": "case-16-valid-metadata-broken-resource-references",
+      "title": "Valid metadata with broken relative resource references",
+      "frontmatter": {
+        "name": "cineforge-director",
+        "description": "Develop films and Google Flow prompts. Use when creating short dramas."
+      },
+      "context": {
+        "directory_name": "cineforge-director",
+        "referenced_paths": [
+          "references/nonexistent-module.md"
+        ],
+        "referenced_paths_exist": false
+      },
+      "expected_schema_outcome": "PASS",
+      "expected_overall_outcome": "FAIL",
+      "validation_layer": "resource_path_validation",
+      "reason": "Metadata passes JSON Schema, but resource-path validation fails because referenced file 'references/nonexistent-module.md' does not exist."
+    }
+  ]
+}
+

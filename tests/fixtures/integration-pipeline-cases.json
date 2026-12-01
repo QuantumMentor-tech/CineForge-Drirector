@@ -1,0 +1,71 @@
+{
+  "fixture_version": "1.0.0",
+  "step": 36,
+  "title": "End-to-End Integration Pipeline and Cross-Stage Handoff Cases",
+  "synthetic_project": {
+    "project_id": "the-last-signal",
+    "provenance": "SYNTHETIC_FIXTURE",
+    "characters": [{ "id": "CHAR-001", "name": "Mara", "status": "approved" }],
+    "locations": [{ "id": "LOC-001", "name": "Remote Comms Station", "zones": ["Control Room", "Transmitter Bay"], "status": "approved" }],
+    "assets": [
+      { "id": "PROP-001", "name": "Disconnected Receiver", "initial_state": "silent", "status": "approved" },
+      { "id": "PROP-002", "name": "Relay Cable", "initial_state": "unplugged", "status": "approved" }
+    ],
+    "scenes": [
+      { "id": "SCN-001", "slugline": "INT. CONTROL ROOM - NIGHT", "script_rev": "v1.0", "status": "approved", "chars": ["CHAR-001"], "loc": "LOC-001", "assets": ["PROP-001"] },
+      { "id": "SCN-002", "slugline": "INT. TRANSMITTER BAY - NIGHT", "script_rev": "v1.0", "status": "approved", "chars": ["CHAR-001"], "loc": "LOC-001", "assets": ["PROP-002"] }
+    ],
+    "shots": [
+      { "id": "SHT-001", "scene_id": "SCN-001", "scene_rev": "v1.0", "chars": ["CHAR-001"], "loc": "LOC-001", "assets": ["PROP-001"], "status": "approved" },
+      { "id": "SHT-002", "scene_id": "SCN-001", "scene_rev": "v1.0", "chars": ["CHAR-001"], "loc": "LOC-001", "assets": ["PROP-001"], "status": "approved" },
+      { "id": "SHT-003", "scene_id": "SCN-002", "scene_rev": "v1.0", "chars": ["CHAR-001"], "loc": "LOC-001", "assets": ["PROP-002"], "status": "approved" }
+    ],
+    "prompts": [
+      { "id": "PRM-001", "shot_id": "SHT-001", "rev": "v1.0", "copyable_clean": true },
+      { "id": "PRM-002", "shot_id": "SHT-002", "rev": "v1.0", "copyable_clean": true },
+      { "id": "PRM-003", "shot_id": "SHT-003", "rev": "v1.0", "copyable_clean": true }
+    ],
+    "sequence": {
+      "id": "SEQ-001",
+      "clips": ["CLP-001", "CLP-002", "CLP-003"],
+      "handoffs": [
+        { "id": "HND-001", "from_clip": "CLP-001", "to_clip": "CLP-002", "exit_state_type": "Planned" },
+        { "id": "HND-002", "from_clip": "CLP-002", "to_clip": "CLP-003", "exit_state_type": "Planned" }
+      ]
+    },
+    "runs": [{ "id": "RUN-001", "prompt_id": "PRM-001", "prompt_rev": "v1.0", "status": "Output registered", "simulated": true }],
+    "candidates": [{ "id": "CND-001", "run_id": "RUN-001", "asset_id": "GMA-001", "selection": "Selected", "review_id": "REV-001" }],
+    "reviews": [{ "id": "REV-001", "candidate_id": "CND-001", "evidence": "Selected frames", "outcome": "Retain" }],
+    "editorial": { "id": "EDT-001", "rev": "v1.0", "selected_candidates": ["CND-001"] },
+    "audio": { "id": "AUD-001", "editorial_ref": "EDT-001", "cues": [{ "id": "CUE-001", "scene_id": "SCN-001" }] },
+    "visual_look": { "id": "LOOK-001", "editorial_ref": "EDT-001", "status": "approved" },
+    "post_prod_manifest": { "id": "PKG-001", "editorial_ref": "EDT-001", "audio_ref": "AUD-001", "look_ref": "LOOK-001", "master_exported": false }
+  },
+  "cases": [
+    { "id": "ipc-01", "title": "Brief to approved screenplay preserves project premise and approval boundary", "category": "brief_to_screenplay", "requirement_ids": ["CFR-001", "CFR-003", "CFR-013"], "execution_mode": "automated", "expected_state": "COMPLETE" },
+    { "id": "ipc-02", "title": "Screenplay to scene breakdown preserves CHAR-001, LOC-001, and PROP-001", "category": "screenplay_to_scene", "requirement_ids": ["CFR-004", "CFR-005", "CFR-006"], "execution_mode": "automated", "expected_state": "COMPLETE" },
+    { "id": "ipc-03", "title": "Scene breakdown to shot plan traces SHT-001..SHT-003 to SCN-001..SCN-002", "category": "scene_to_shot", "requirement_ids": ["CFR-008"], "execution_mode": "automated", "expected_state": "COMPLETE" },
+    { "id": "ipc-04", "title": "Shot plan to Flow prompt package preserves canonical traits without settings leakage", "category": "shot_to_prompt", "requirement_ids": ["CFR-009", "CFR-010"], "execution_mode": "automated", "expected_state": "COMPLETE" },
+    { "id": "ipc-05", "title": "Prompt package to sequence map orders CLP-001..CLP-003 with HND-001..HND-002", "category": "prompt_to_sequence", "requirement_ids": ["CFR-007"], "execution_mode": "automated", "expected_state": "COMPLETE" },
+    { "id": "ipc-06", "title": "Sequence to generation-run & candidate preserves PRM-001 v1.0 historical link", "category": "sequence_to_run", "requirement_ids": ["CFR-006", "CFR-012"], "execution_mode": "automated", "expected_state": "COMPLETE" },
+    { "id": "ipc-07", "title": "Candidate review REV-001 links to CND-001 and EDT-001 selection", "category": "review_to_editorial", "requirement_ids": ["CFR-011"], "execution_mode": "automated", "expected_state": "COMPLETE" },
+    { "id": "ipc-08", "title": "Editorial plan EDT-001 aligns with AUD-001, LOOK-001, and PKG-001", "category": "editorial_to_finishing", "requirement_ids": ["CFR-011", "CFR-012"], "execution_mode": "automated", "expected_state": "COMPLETE" },
+    { "id": "ipc-09", "title": "Downstream summary PKG-001 never supersedes approved screenplay canon", "category": "source_of_truth", "requirement_ids": ["CFR-013"], "execution_mode": "automated", "expected_state": "COMPLETE" },
+    { "id": "ipc-10", "title": "Planned ending state in HND-001 stays distinct from observed video state", "category": "source_of_truth", "requirement_ids": ["CFR-007"], "execution_mode": "automated", "expected_state": "COMPLETE" },
+    { "id": "ipc-11", "title": "Missing screenplay source blocks downstream scene breakdown", "category": "failure_recovery", "requirement_ids": ["CFR-003", "CFR-011"], "execution_mode": "automated", "expected_state": "BLOCKED" },
+    { "id": "ipc-12", "title": "Scene referencing nonexistent location LOC-999 fails cross-resource check", "category": "failure_recovery", "requirement_ids": ["CFR-005", "CFR-011"], "execution_mode": "automated", "expected_state": "BLOCKED" },
+    { "id": "ipc-13", "title": "Shot referencing wrong scene revision flags stale source mismatch", "category": "failure_recovery", "requirement_ids": ["CFR-008", "CFR-012"], "execution_mode": "automated", "expected_state": "BLOCKED" },
+    { "id": "ipc-14", "title": "Prompt missing required shot reference SHT-999 fails traceability", "category": "failure_recovery", "requirement_ids": ["CFR-009", "CFR-011"], "execution_mode": "automated", "expected_state": "BLOCKED" },
+    { "id": "ipc-15", "title": "Clip handoff pointing to nonexistent predecessor CLP-999 blocks sequence", "category": "failure_recovery", "requirement_ids": ["CFR-007"], "execution_mode": "automated", "expected_state": "BLOCKED" },
+    { "id": "ipc-16", "title": "Candidate review pointing to mismatched asset record fails validation", "category": "failure_recovery", "requirement_ids": ["CFR-011"], "execution_mode": "automated", "expected_state": "BLOCKED" },
+    { "id": "ipc-17", "title": "Editorial plan selecting unreviewed candidate blocks assembly readiness", "category": "failure_recovery", "requirement_ids": ["CFR-011"], "execution_mode": "automated", "expected_state": "BLOCKED" },
+    { "id": "ipc-18", "title": "Audio plan referencing obsolete editorial revision flags stale link", "category": "failure_recovery", "requirement_ids": ["CFR-012"], "execution_mode": "automated", "expected_state": "BLOCKED" },
+    { "id": "ipc-19", "title": "Similar asset names do not merge PROP-001 and PROP-002 automatically", "category": "source_of_truth", "requirement_ids": ["CFR-006"], "execution_mode": "automated", "expected_state": "COMPLETE" },
+    { "id": "ipc-20", "title": "AI review recommendation does not auto-mark candidate as user-selected", "category": "source_of_truth", "requirement_ids": ["CFR-013"], "execution_mode": "automated", "expected_state": "AWAITING_APPROVAL" },
+    { "id": "ipc-21", "title": "Deliberate time jump between SCN-001 and SCN-002 preserved in HND-002", "category": "prompt_to_sequence", "requirement_ids": ["CFR-007"], "execution_mode": "fixture-driven", "expected_state": "COMPLETE" },
+    { "id": "ipc-22", "title": "Post-prod handoff PKG-001 keeps master_exported=false until real export", "category": "editorial_to_finishing", "requirement_ids": ["CFR-011"], "execution_mode": "automated", "expected_state": "COMPLETE" },
+    { "id": "ipc-23", "title": "Unavailable Google Flow capability during handoff falls back to NEEDS_VERIFICATION", "category": "failure_recovery", "requirement_ids": ["CFR-010"], "execution_mode": "simulated", "expected_state": "IN_PROGRESS" },
+    { "id": "ipc-24", "title": "Live LLM execution of The Last Signal end-to-end chain remains NOT RUN offline", "category": "editorial_to_finishing", "requirement_ids": ["CFR-001", "CFR-011"], "execution_mode": "manual", "expected_state": "NOT_STARTED" }
+  ]
+}
+

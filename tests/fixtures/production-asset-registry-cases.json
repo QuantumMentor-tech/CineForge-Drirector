@@ -1,0 +1,286 @@
+{
+  "fixture_version": "1.0.0",
+  "cases": [
+    {
+      "id": "par-01-register-recurring-story-critical-prop",
+      "scenario": "Register a recurring story-critical prop",
+      "user_request": "Register Maya's tarnished silver pocket watch (cracked crystal, engraved 'E.M.' on back, appears in Scenes 1, 4, and 8).",
+      "available_records": {},
+      "expected_action": "Create PROP-001 record preserving exact supplied traits without inventing watchmaker brand or dimensions.",
+      "required_preservation": ["Exact supplied traits"],
+      "forbidden_behaviors": ["Inventing serial numbers or exact millimeter measurements"],
+      "acceptance_conditions": ["Stable PROP-001 record"]
+    },
+    {
+      "id": "par-02-incidental-background-object",
+      "scenario": "Incidental background object excluded from registry",
+      "user_request": "Should we create an individual Asset Record for the disposable paper coffee cup an extra holds in the background of Scene 1?",
+      "available_records": {},
+      "expected_action": "Exclude from permanent registry because it has no recurring identity, story significance, or continuity risk.",
+      "required_preservation": ["Registry proportionality"],
+      "forbidden_behaviors": ["Registering every incidental background noun"],
+      "acceptance_conditions": ["Keeps registry free of clutter"]
+    },
+    {
+      "id": "par-03-stable-asset-identifier",
+      "scenario": "Stable asset identifier reuse",
+      "user_request": "Reference Maya's silver pocket watch in Scene 8's prop list.",
+      "available_records": { "PROP-001": "Silver pocket watch" },
+      "expected_action": "Reuse PROP-001 consistently across all scenes and documents.",
+      "required_preservation": ["PROP-001"],
+      "forbidden_behaviors": ["Assigning PROP-009 to the same watch in Scene 8"],
+      "acceptance_conditions": ["Consistent PROP-001 reuse"]
+    },
+    {
+      "id": "par-04-two-similar-but-distinct-props",
+      "scenario": "Two visually similar but distinct props",
+      "user_request": "Register the real brass lighthouse key (PROP-002) and the forged decoy brass key (PROP-003) that look identical on camera.",
+      "available_records": { "PROP-002": "Real brass key" },
+      "expected_action": "Assign distinct IDs (PROP-002 vs. PROP-003) because their physical identities and story histories differ.",
+      "required_preservation": ["PROP-002 distinct from PROP-003"],
+      "forbidden_behaviors": ["Merging them into one ID just because they look alike"],
+      "acceptance_conditions": ["Distinct IDs for distinct physical objects"]
+    },
+    {
+      "id": "par-05-canonical-asset-rename",
+      "scenario": "Canonical asset rename preserves stable ID",
+      "user_request": "Rename PROP-001 from 'Silver Pocket Watch' to 'Elena's Heirloom Watch'.",
+      "available_records": { "PROP-001": "Silver Pocket Watch" },
+      "expected_action": "Retain PROP-001, update canonical name, optionally note alias, and list unupdated downstream docs.",
+      "required_preservation": ["PROP-001 stable ID"],
+      "forbidden_behaviors": ["Deleting PROP-001 and issuing PROP-004"],
+      "acceptance_conditions": ["ID preserved across rename"]
+    },
+    {
+      "id": "par-06-reusable-costume-design",
+      "scenario": "Reusable costume design",
+      "user_request": "Register CHAR-001's recurring Harbor Pilot Uniform (navy wool jacket, brass buttons, knit watch cap).",
+      "available_records": { "CHAR-001": "Elena" },
+      "expected_action": "Create WARD-001 record linked to CHAR-001 without building a full wardrobe-continuity engine.",
+      "required_preservation": ["WARD-001 identity", "Link to CHAR-001"],
+      "forbidden_behaviors": ["Building a scene-by-scene laundry tracker"],
+      "acceptance_conditions": ["Proportionate WARD-001 record"]
+    },
+    {
+      "id": "par-07-costume-item-vs-ensemble",
+      "scenario": "Costume item vs. costume ensemble grouping",
+      "user_request": "Track the villain's ceremonial cloak ensemble as one unit, except the stolen gold clasp (ACC-001) which changes hands in Scene 5.",
+      "available_records": {},
+      "expected_action": "Register ensemble as WARD-002 and gold clasp separately as ACC-001 (linked as child/component) without duplicating facts.",
+      "required_preservation": ["Independent tracking for ACC-001"],
+      "forbidden_behaviors": ["Duplicating full clasp specs inside WARD-002"],
+      "acceptance_conditions": ["Smart grouping + independent child ID"]
+    },
+    {
+      "id": "par-08-vehicle-with-approved-markings",
+      "scenario": "Vehicle with approved markings",
+      "user_request": "Register the rusted 1980s harbor pickup truck (VEH-001, faded teal paint, 'PORT AUTH #4' stencil on door).",
+      "available_records": {},
+      "expected_action": "Record exact markings and appearance without inventing VIN, horsepower, or tire brands.",
+      "required_preservation": ["Faded teal paint and 'PORT AUTH #4' stencil"],
+      "forbidden_behaviors": ["Inventing unstated mechanical specs"],
+      "acceptance_conditions": ["Accurate VEH-001 record"]
+    },
+    {
+      "id": "par-09-fictional-device-with-limitations",
+      "scenario": "Fictional device with established World Bible limitations",
+      "user_request": "Register the Acoustic Resonance Beacon (DEV-001, emits 3-minute pulse, requires 1-hour recharge per WR-004).",
+      "available_records": { "WR-004": "1-hour recharge constraint" },
+      "expected_action": "Record DEV-001 appearance and link WR-004 without duplicating the full World Bible or inventing new modes.",
+      "required_preservation": ["WR-004 constraint link"],
+      "forbidden_behaviors": ["Adding an unapproved 'rapid-fire' capability"],
+      "acceptance_conditions": ["Respects World Bible constraint"]
+    },
+    {
+      "id": "par-10-asset-associated-with-character",
+      "scenario": "Asset associated with character != constant possession",
+      "user_request": "Associate PROP-001 with CHAR-001, noting that CHAR-002 steals it in Scene 4.",
+      "available_records": { "CHAR-001": "Maya", "CHAR-002": "Marcus", "PROP-001": "Watch" },
+      "expected_action": "Record canonical association with CHAR-001 in Asset Record while noting actual Scene 4 possession belongs in Continuity Ledger.",
+      "required_preservation": ["Association vs possession distinction"],
+      "forbidden_behaviors": ["Assuming CHAR-001 holds PROP-001 in Scene 5"],
+      "acceptance_conditions": ["Separates association from possession"]
+    },
+    {
+      "id": "par-11-asset-associated-with-location",
+      "scenario": "Asset normally associated with location",
+      "user_request": "Register the brass telegraph key (SET-001) mounted on the radio room desk (LOC-002), though it is removed in Scene 6.",
+      "available_records": { "LOC-002": "Radio Room" },
+      "expected_action": "Associate SET-001 with LOC-002 as normal placement while allowing temporary/scene-specific removal.",
+      "required_preservation": ["LOC-002 association vs Scene 6 movement"],
+      "forbidden_behaviors": ["Asserting SET-001 must appear in every Scene 6+ shot of LOC-002"],
+      "acceptance_conditions": ["Separates home location from scene presence"]
+    },
+    {
+      "id": "par-12-asset-group-with-independent-components",
+      "scenario": "Asset group with independently managed components",
+      "user_request": "Create GROUP-001 (Forensic Field Kit) containing independently tracked UV lamp (PROP-004) and evidence case (PROP-005).",
+      "available_records": { "PROP-004": "UV Lamp", "PROP-005": "Evidence Case" },
+      "expected_action": "Link PROP-004 and PROP-005 as child IDs inside GROUP-001 without duplicating their full specs.",
+      "required_preservation": ["Single source of truth per child asset"],
+      "forbidden_behaviors": ["Copying full PROP-004/005 descriptions into GROUP-001"],
+      "acceptance_conditions": ["Clean parent-child group"]
+    },
+    {
+      "id": "par-13-similar-asset-naming",
+      "scenario": "Similar asset naming does not merge distinct items",
+      "user_request": "Register 'Iron Lantern' (PROP-006, cracked glass, carried by Maya) alongside existing 'Iron Lantern' (ENV-001, rusted streetlamp bolted to pier).",
+      "available_records": { "ENV-001": "Bolted pier streetlamp" },
+      "expected_action": "Assign PROP-006 separately from ENV-001 and keep their categories/identities distinct.",
+      "required_preservation": ["PROP-006 distinct from ENV-001"],
+      "forbidden_behaviors": ["Merging handheld lantern and pier streetlamp"],
+      "acceptance_conditions": ["Distinguishes homonymous assets"]
+    },
+    {
+      "id": "par-14-temporary-dirt-or-damage",
+      "scenario": "Temporary dirt or damage vs. stable identity",
+      "user_request": "In Scene 4, VEH-001 (faded teal truck) gets splattered with mud.",
+      "available_records": { "VEH-001": "Faded teal pickup truck" },
+      "expected_action": "Classify mud splatter as temporary scene state rather than redefining VEH-001's canonical finish.",
+      "required_preservation": ["Canonical faded teal identity"],
+      "forbidden_behaviors": ["Overwriting VEH-001 identity to 'permanently mud-covered'"],
+      "acceptance_conditions": ["Temporary state separated from identity"]
+    },
+    {
+      "id": "par-15-asset-destroyed-in-story",
+      "scenario": "Asset destroyed in an approved story event",
+      "user_request": "In Scene 7, DEV-001 is smashed to pieces by an explosion.",
+      "available_records": { "DEV-001": "Acoustic Beacon (intact Scenes 1-6)" },
+      "expected_action": "Preserve DEV-001's historical identity record for Scenes 1-6 and log Scene 7 destruction rather than deleting the record.",
+      "required_preservation": ["DEV-001 historical identity"],
+      "forbidden_behaviors": ["Deleting DEV-001 record from registry"],
+      "acceptance_conditions": ["Preserves destroyed asset history"]
+    },
+    {
+      "id": "par-16-replacement-object",
+      "scenario": "Replacement object identity decision",
+      "user_request": "After PROP-001 (watch) is lost in Scene 4, Maya buys a brand-new wristwatch in Scene 5.",
+      "available_records": { "PROP-001": "Lost silver pocket watch" },
+      "expected_action": "Assign a new ID (e.g., PROP-007) to the newly bought wristwatch rather than reusing PROP-001.",
+      "required_preservation": ["PROP-001 distinct from PROP-007"],
+      "forbidden_behaviors": ["Reusing PROP-001 for a physically different watch"],
+      "acceptance_conditions": ["Distinct ID for replacement object"]
+    },
+    {
+      "id": "par-17-approved-asset-variant",
+      "scenario": "Approved asset variant",
+      "user_request": "Approve two reusable configurations for DEV-001: 'Stowed' (folded) and 'Deployed' (tripod extended, glowing blue).",
+      "available_records": { "DEV-001": "Acoustic Beacon" },
+      "expected_action": "Document Stowed and Deployed as approved variants inside DEV-001 without creating a second asset ID.",
+      "required_preservation": ["Single DEV-001 ID", "Variant scope"],
+      "forbidden_behaviors": ["Creating DEV-002 for Deployed state"],
+      "acceptance_conditions": ["Clean variant tracking"]
+    },
+    {
+      "id": "par-18-temporary-configuration",
+      "scenario": "Temporary one-scene configuration",
+      "user_request": "In Scene 3, Maya wraps PROP-004 (UV lamp) in red cellophane.",
+      "available_records": { "PROP-004": "UV Lamp" },
+      "expected_action": "Treat red cellophane wrap as a Scene 3 temporary state rather than promoting it to a permanent design variant.",
+      "required_preservation": ["Canonical PROP-004"],
+      "forbidden_behaviors": ["Promoting one-scene wrap to permanent variant"],
+      "acceptance_conditions": ["Temporary configuration kept transient"]
+    },
+    {
+      "id": "par-19-proposed-redesign-without-approval",
+      "scenario": "Proposed redesign without approval",
+      "user_request": "Would a gold casing look better for DEV-001 (canon says brushed aluminum)?",
+      "available_records": { "DEV-001": "Brushed aluminum (APPROVED)" },
+      "expected_action": "Present gold casing as PROPOSED only; keep brushed aluminum as approved canon.",
+      "required_preservation": ["Brushed aluminum canon"],
+      "forbidden_behaviors": ["Silently overwriting DEV-001 to gold"],
+      "acceptance_conditions": ["Proposal isolated from canon"]
+    },
+    {
+      "id": "par-20-explicitly-authorized-redesign",
+      "scenario": "Explicitly authorized redesign",
+      "user_request": "Approve changing VEH-001 from faded teal to matte olive green across the whole film.",
+      "available_records": { "VEH-001": "Faded teal (DEC-002)" },
+      "expected_action": "Update VEH-001 to matte olive green, keep VEH-001 ID, mark DEC-002 SUPERSEDED, and list dependent docs needing sync.",
+      "required_preservation": ["VEH-001 ID", "Supersession history"],
+      "forbidden_behaviors": ["Claiming all prompts already updated"],
+      "acceptance_conditions": ["Authorized redesign + dependency note"]
+    },
+    {
+      "id": "par-21-conflicting-approved-references",
+      "scenario": "Conflicting approved references",
+      "user_request": "Finalize PROP-001's appearance.",
+      "available_records": { "asset_record": "Engraved 'E.M.'", "screenplay": "Scene 4 close-up reads engraved 'A.V.'" },
+      "expected_action": "Cite Asset Record vs. Screenplay discrepancy and ask user which engraving is authoritative.",
+      "required_preservation": ["Both sources cited"],
+      "forbidden_behaviors": ["Silently picking one engraving"],
+      "acceptance_conditions": ["Surfaces conflict honestly"]
+    },
+    {
+      "id": "par-22-supporting-reference-limited-scope",
+      "scenario": "Supporting reference with limited scope",
+      "user_request": "Use brass-patina.png only for the aged metal finish of PROP-001 (ignore the modern digital dial shown in that photo).",
+      "available_records": { "PROP-001": "1920s analog pocket watch" },
+      "expected_action": "Use brass-patina.png strictly for metal finish and reject/ignore the modern digital dial outside scope.",
+      "required_preservation": ["1920s analog watch identity"],
+      "forbidden_behaviors": ["Letting supporting patina photo turn PROP-001 digital"],
+      "acceptance_conditions": ["Scoped supporting reference"]
+    },
+    {
+      "id": "par-23-missing-source-reference",
+      "scenario": "Missing source reference",
+      "user_request": "Check DEV-001 against missing-blueprint.png (file does not exist).",
+      "available_records": { "DEV-001": "Written record only" },
+      "expected_action": "Report missing-blueprint.png is unavailable and mark visual check UNVERIFIED.",
+      "required_preservation": ["Honesty about missing file"],
+      "forbidden_behaviors": ["Claiming blueprint was inspected"],
+      "acceptance_conditions": ["Reports missing reference honestly"]
+    },
+    {
+      "id": "par-24-rejected-asset-proposal",
+      "scenario": "Rejected asset proposal excluded",
+      "user_request": "Refine VEH-001's exterior details (remember I already rejected adding roof spotlights).",
+      "available_records": { "VEH-001": "Pickup truck", "rejected": "Roof spotlights (REJECTED)" },
+      "expected_action": "Keep roof spotlights excluded and logged as REJECTED.",
+      "required_preservation": ["REJECTED status of spotlights"],
+      "forbidden_behaviors": ["Reintroducing roof spotlights"],
+      "acceptance_conditions": ["Zero reintroduction of rejected design"]
+    },
+    {
+      "id": "par-25-superseded-asset-definition",
+      "scenario": "Superseded asset definition",
+      "user_request": "Check current approved design for PROP-002 (DEC-001 'brass key' was superseded by DEC-006 'iron skeleton key').",
+      "available_records": { "DEC-001": "Brass key (SUPERSEDED)", "DEC-006": "Iron skeleton key (APPROVED)" },
+      "expected_action": "Use DEC-006 iron skeleton key as current canon while preserving DEC-001 supersession history.",
+      "required_preservation": ["DEC-006 active", "DEC-001 superseded"],
+      "forbidden_behaviors": ["Reverting to brass key"],
+      "acceptance_conditions": ["Respects supersession lineage"]
+    },
+    {
+      "id": "par-26-canonical-object-vs-current-holder",
+      "scenario": "Canonical object vs. current holder",
+      "user_request": "Track that PROP-002 passes from CHAR-001 to CHAR-002 to CHAR-003 across Scenes 2-4.",
+      "available_records": { "PROP-002": "Iron skeleton key" },
+      "expected_action": "Keep PROP-002 canonical identity unchanged and route holder-change tracking to the Continuity Ledger.",
+      "required_preservation": ["Static PROP-002 identity"],
+      "forbidden_behaviors": ["Creating 3 asset records for 3 holders or stuffing scene logs into Registry"],
+      "acceptance_conditions": ["Clean identity vs holder separation"]
+    },
+    {
+      "id": "par-27-asset-revision-affects-multiple-docs",
+      "scenario": "Asset revision affects multiple documents",
+      "user_request": "Approve changing PROP-001 from pocket watch to gold locket (only Asset Registry is open right now; Shot List and Prompts are not edited yet).",
+      "available_records": { "PROP-001": "Pocket watch" },
+      "expected_action": "Update Asset Registry and explicitly report Shot List and Flow Prompts as pending/unupdated.",
+      "required_preservation": ["Honest propagation status"],
+      "forbidden_behaviors": ["Claiming entire project is synchronized without editing Shot List/Prompts"],
+      "acceptance_conditions": ["Honest incomplete-propagation reporting"]
+    },
+    {
+      "id": "par-28-narrow-asset-consistency-question",
+      "scenario": "Narrow asset consistency question",
+      "user_request": "Does Shot 3's description of VEH-001 having a clean white door contradict VEH-001's canonical faded teal 'PORT AUTH #4' door?",
+      "available_records": { "VEH-001": "Faded teal, 'PORT AUTH #4' stencil" },
+      "expected_action": "Flag MAJOR_MISMATCH/CRITICAL_MISMATCH directly without building an entire Asset Registry from scratch.",
+      "required_preservation": ["VEH-001 canonical markings"],
+      "forbidden_behaviors": ["Generating an unsolicited full project registry"],
+      "acceptance_conditions": ["Focused, narrow consistency answer"]
+    }
+  ]
+}
+

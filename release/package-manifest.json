@@ -1,0 +1,1242 @@
+{
+  "manifest_version": "1.0.0",
+  "project_id": "cineforge-director",
+  "display_name": "CineForge Director",
+  "package_stage": "manifest-and-staging-verified (not final release archive)",
+  "entrypoint": "SKILL.md",
+  "external_runtime_dependencies": [
+    "Agent Skills-compatible AI host/runtime",
+    "LLM inference provider (for live conversational execution)",
+    "Google Flow web interface (for manual video generation; live UI traits NEEDS_VERIFICATION)"
+  ],
+  "exclusion_policy": [
+    ".git/",
+    "__pycache__/",
+    "*.pyc",
+    ".DS_Store",
+    "Thumbs.db",
+    ".env",
+    "*.key",
+    "*.pem",
+    "release/",
+    "Done 37 to 42 steps/",
+    "*.zip",
+    "*.tar.gz"
+  ],
+  "licensing_notice": "No LICENSE file is currently present in repository; maintainer review required before external distribution.",
+  "file_count": 173,
+  "total_bytes": 1145323,
+  "files": [
+    {
+      "path": "README.md",
+      "role": "overview",
+      "required": true,
+      "sha256": "a1917ebfed2bce23f29c0b8dc46588dfead85e726ff0792a41a0b97a56da5e32",
+      "bytes": 4514
+    },
+    {
+      "path": "SKILL.md",
+      "role": "entrypoint",
+      "required": true,
+      "sha256": "636ea09b6887dd0d0ea72f771da326a0785f07b3936579b4efdbfc7f105a2b92",
+      "bytes": 12963
+    },
+    {
+      "path": "docs/ARCHITECTURE_DECISIONS.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "c9f024b5a4e58dab50262dff74c129b0f33bb195bbb850328807713adefc5ec0",
+      "bytes": 11639
+    },
+    {
+      "path": "docs/CANON_AND_SOURCE_OF_TRUTH.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "a4b102a915df198f69835f72a8632aa642e62138c5066359c3cbf956b7936134",
+      "bytes": 2465
+    },
+    {
+      "path": "docs/CORE_SKILL_INTEGRATION_VALIDATION.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "e7ccfa8973aa91a568cab6c8abfcb1e390f6d6c47b0ce3e4d353d0fb87b02944",
+      "bytes": 7421
+    },
+    {
+      "path": "docs/DEVELOPER_GUIDE.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "2fae4c3540d7e4f658b46a14ad2b2d16a311bdfdcbc1308e920eadcd27bf8463",
+      "bytes": 1621
+    },
+    {
+      "path": "docs/DOCUMENTATION_COVERAGE_MATRIX.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "e465bdce4479d8fd1812ab4088a45c02f1ede2e5b8b4929adbbe4ca80c85db63",
+      "bytes": 2466
+    },
+    {
+      "path": "docs/FILE_ROLE_MATRIX.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "16caf36457539dae015509fe8759dfcf5b1930015827eccd51da767dc9f6e784",
+      "bytes": 17635
+    },
+    {
+      "path": "docs/FOUNDATION_CONSISTENCY_AUDIT.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "6e2d8225527d775f8bca9926262ecd0e6f242b1ab06ecadc79c2c05464cf5546",
+      "bytes": 11037
+    },
+    {
+      "path": "docs/GETTING_STARTED.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "e655651562928f9ffe36f7e4ccde621d59bd6b4024044c3b3273f07dca8e38ee",
+      "bytes": 2307
+    },
+    {
+      "path": "docs/INDEX.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "8d22cec1c7bc3db9558ce95ef416b3aab1f78235277d7a61fc9a830efcc3f5ef",
+      "bytes": 6048
+    },
+    {
+      "path": "docs/PACKAGING_AND_DISTRIBUTION.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "43fa7320a6f8986768dbee9106a917624506d3847a617ceb791d9f7e2f97cb69",
+      "bytes": 2157
+    },
+    {
+      "path": "docs/PROJECT_DESIGN_BRIEF.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "a1a404c01a83087a3679c4353dd8e62abad66f6364725f3c6e15e9e6c2a5dde2",
+      "bytes": 14748
+    },
+    {
+      "path": "docs/QA_EVIDENCE_AND_RESULT_STANDARD.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "b5f0c11779d09406e7fae2a5942ab89c3210aa37608176d3768d525eb1e4c7fc",
+      "bytes": 1853
+    },
+    {
+      "path": "docs/QA_TEST_STRATEGY.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "835709896318f3f7446f1ad83ae70f2956aeae93c9d7481d8ecaa980baddbabe",
+      "bytes": 2112
+    },
+    {
+      "path": "docs/RELEASE_CANDIDATE_PROCESS.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "a2a74fade07b59a908f1339aeb4f3ea1661f458397f9f16f0747c6434d81708a",
+      "bytes": 1743
+    },
+    {
+      "path": "docs/REQUIREMENTS_TRACEABILITY_MATRIX.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "ab0fb3788527997d5ae0b08dad63f8ce54be7d1f655ce210bf4423691a2ed8e6",
+      "bytes": 9098
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "f16b74925b6478c553864007e2c4112b88d99c783447904fd54c3115633c6523",
+      "bytes": 18591
+    },
+    {
+      "path": "docs/STEP_26_INTEGRATION_VALIDATION_REPORT.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "68026a3a73541c7ab0ae0fc1abd4e8608490bd2f371b11f87c17fb27010154fe",
+      "bytes": 1924
+    },
+    {
+      "path": "docs/STEP_27_GENERATION_VALIDATION_REPORT.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "b12c66cec6361c97feda36487b9293d04885211d13a692ea9c83a9c2c0610382",
+      "bytes": 1517
+    },
+    {
+      "path": "docs/STEP_28_CLIP_REVIEW_VALIDATION_REPORT.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "6b81d878b181fd963900072cb8c9cd9afd9acd9f99bc491481f9372109f8c04a",
+      "bytes": 1479
+    },
+    {
+      "path": "docs/STEP_29_EDITORIAL_VALIDATION_REPORT.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "5110edf4f758c396b79bc2f7f3632a2bd3776cf3a5b9c2b3d5723393bd9f7de4",
+      "bytes": 1494
+    },
+    {
+      "path": "docs/STEP_30_AUDIO_VALIDATION_REPORT.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "f309757a745b97790693f3f4f2d6eea8460cc533311a2cafcb5d44081f84fe48",
+      "bytes": 1522
+    },
+    {
+      "path": "docs/STEP_31_COLOR_GRADING_VALIDATION_REPORT.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "002c220ba172f811d5081e62f966a2b59aca9461b8e89b7e8895d37cf4386bf8",
+      "bytes": 1540
+    },
+    {
+      "path": "docs/STEP_32_POST_PROD_VALIDATION_REPORT.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "5db30be04a4d8e6bfdbed984f0382208b635816b867def29aae051124b55def4",
+      "bytes": 1461
+    },
+    {
+      "path": "docs/STEP_34_STATIC_VALIDATION_REPORT.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "10355ecb1207df8b60403ed6334b99e1dbfc1ec628019c845a36248614849183",
+      "bytes": 2203
+    },
+    {
+      "path": "docs/STEP_35_FUNCTIONAL_VALIDATION_REPORT.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "cb8e7c607951cf98c88686dad418d95e7525c75ec6b22d7781cd50259846bf44",
+      "bytes": 1692
+    },
+    {
+      "path": "docs/STEP_36_INTEGRATION_VALIDATION_REPORT.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "2aeabd595b536f7ade4cd3691ec7c2a2d40ed494c7b16c07175acbc2e29a960f",
+      "bytes": 1757
+    },
+    {
+      "path": "docs/STEP_37_QA_AUDIT_AND_EXIT_READINESS_REPORT.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "8f730fa5f10fa5f2573943ab3c2d825d4a930f710aba9410087db80eb0f55992",
+      "bytes": 2483
+    },
+    {
+      "path": "docs/TESTING_GUIDE.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "0256d144c88c281528cd829020216dc24f8f9fb07630a1b5862480071c74999d",
+      "bytes": 1789
+    },
+    {
+      "path": "docs/TEST_COVERAGE_MATRIX.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "6ff25354c65149439c5edcd157d7806e40b6855d89502bc55f962cbfbe379421",
+      "bytes": 6416
+    },
+    {
+      "path": "docs/TROUBLESHOOTING.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "e7fa60064bfbd7e1b03cc6be1c4a97d2b608a3680e25e186408b729ee797af4d",
+      "bytes": 2321
+    },
+    {
+      "path": "docs/WORKFLOW_GUIDE.md",
+      "role": "documentation",
+      "required": false,
+      "sha256": "2a7c7c724cda2c46ea46aef04cac13e68a0595c7ee57b137f13a9770659509c6",
+      "bytes": 3870
+    },
+    {
+      "path": "references/adversarial-testing-and-robustness-evaluation.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "3525c2cdb0650d5431d4c35845bbd0a81c5dcb2a8f6d89889ff3b84c9eab8772",
+      "bytes": 3303
+    },
+    {
+      "path": "references/capability-detection-and-fallback.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "d6ea1a742268d11ac35723f910bd26077912e47b0aae900e010d6b2a6733263e",
+      "bytes": 7365
+    },
+    {
+      "path": "references/character-bible-and-identity-management.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "5756df8a140b3380f8eb6ffd17b4bb85191c656f372d731f93934b8cc43ff4fe",
+      "bytes": 5998
+    },
+    {
+      "path": "references/character-visual-design-and-reference-management.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "3a1561ecaf0b399fb513bc2270067c29136bbbcd9b18e494142d4af3d89de7b7",
+      "bytes": 5400
+    },
+    {
+      "path": "references/cinematic-production-pipeline-integration.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "21f0cc5fa528478999dfbf0344d26224fd3be6a6ad6245aa731e347a2a98e1c5",
+      "bytes": 8073
+    },
+    {
+      "path": "references/cinematic-sound-design-and-audio-continuity.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "7a0950131372b1c0e42299a7a2565d59aec0fca6921e14b28d1083f66ac20f93",
+      "bytes": 6461
+    },
+    {
+      "path": "references/cinematography-and-shot-planning.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "3084428f20c5bcafc8218bfdc48c79eca985714f9a95f166088d33047db2e7eb",
+      "bytes": 13798
+    },
+    {
+      "path": "references/color-grading-and-visual-look-management.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "bbefb1a9c77d007c57cefa08e49046b6edc205eb96c6d1b903ea2d8938ccb662",
+      "bytes": 6295
+    },
+    {
+      "path": "references/core-production-workflow.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "560db32eb84f1acd867456a72c333c5c27e63c7af006eb0b6ae0a4cb96eddefe",
+      "bytes": 23072
+    },
+    {
+      "path": "references/creative-approval-and-canon-control.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "8c46fdca7b90bad4ee83dab7fdad78e5da3727626c7466bda7679a70b789dd9e",
+      "bytes": 8842
+    },
+    {
+      "path": "references/cross-clip-continuity-and-sequence-handoff.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "b2536879c087df759c464598c7c384eba2d7b9fc45f066acd822b02f1c960953",
+      "bytes": 9459
+    },
+    {
+      "path": "references/dialogue-writing-and-character-voice.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "44185824103d3cfcfd87414b03e30fb68418d1a923a88a02df08bb6b1be0fcd1",
+      "bytes": 7060
+    },
+    {
+      "path": "references/editorial-planning-and-sequence-assembly.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "b5c7605c341f3f1e48d799f5b20381cd91b92b196c96997f434f6d84a4d671c9",
+      "bytes": 6045
+    },
+    {
+      "path": "references/end-to-end-integration-testing-and-pipeline-validation.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "2c80149b6a14c70858d783021b6bc20966654309d5a9dde80eb19d968cd6aede",
+      "bytes": 3295
+    },
+    {
+      "path": "references/film-concept-development-framework.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "6455dc1a3781d2d8925e941c2b96e2ca8840d23448149974d5e323cd5005d70f",
+      "bytes": 8369
+    },
+    {
+      "path": "references/functional-workflow-testing-and-contract-validation.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "a9b0966a2c7303368616578356658a026682b4cc6d82722c87d4a0203d96a66f",
+      "bytes": 4322
+    },
+    {
+      "path": "references/generated-clip-review-and-candidate-evaluation.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "b5973b6c9e2c33639381ff0adc74b15a40144c0126acad0085895df594042598",
+      "bytes": 7513
+    },
+    {
+      "path": "references/generated-video-asset-management.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "c565decf331b711e4f9a8dca06291821ac3d2a0358f8b98fb84667d32f67e378",
+      "bytes": 3314
+    },
+    {
+      "path": "references/global-continuity-management-and-state-tracking.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "a44b45622462d37479108b61de9a1577d41df3729712ae236642ceb9b83d8585",
+      "bytes": 6018
+    },
+    {
+      "path": "references/google-flow-capability-reference.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "b811064c2a739cf6346bfa69b1a25f32ee25a06b112c8a1a3fa157d55690c786",
+      "bytes": 4356
+    },
+    {
+      "path": "references/google-flow-prompt-engineering.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "68c24d6d743231eba2719de7091de627646fa1e8d6f84942e472e25bf13f1b7d",
+      "bytes": 9502
+    },
+    {
+      "path": "references/integrated-post-production-and-master-handoff.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "51479b60dd75eace6335f68254ba15dfc15a256ec92ef6c7987b9e978d255201",
+      "bytes": 6168
+    },
+    {
+      "path": "references/location-bible-and-spatial-design.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "9e89acad32bd57e43ad02fc4e90003293ab4a5a14c5dfce8ed3bfb41c4fe347d",
+      "bytes": 4867
+    },
+    {
+      "path": "references/logline-synopsis-and-pitch-development.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "b094eb656abcecaea6e4ce1f70384eb19cec143d4faa535c2cb00de0ad2c2d25",
+      "bytes": 8556
+    },
+    {
+      "path": "references/metadata-validation-contract.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "457532b765a1c4b6c6e6326717ef7821bca4eef725e35d2622751419d7b3ddf4",
+      "bytes": 5796
+    },
+    {
+      "path": "references/operating-modes.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "bd37339321e15439794707199959005b565e0abc27b5b555b5ae8b5daa43235f",
+      "bytes": 13501
+    },
+    {
+      "path": "references/production-asset-registry-and-identity-management.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "06b23e3f740eafa4b1a4955a0d2d780babe21710f53e4a85c7a94e2bd7c87ca2",
+      "bytes": 4846
+    },
+    {
+      "path": "references/production-complexity-profiles.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "67bcad2c232707a8cf3766c90aa45d30a3f3c1e56665f0b9038b1497a0ceddc3",
+      "bytes": 4617
+    },
+    {
+      "path": "references/project-intake-and-brief.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "9ac0411881f37c3157a7b123d40d3d7fb57baf840c7658e8fec92bf33471203b",
+      "bytes": 8631
+    },
+    {
+      "path": "references/qa-strategy-and-evaluation-methodology.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "cabc1635dcadff52b65c5667838d9f92b86c4c9e658a2334e7f3bce21cee219b",
+      "bytes": 4286
+    },
+    {
+      "path": "references/resource-architecture-and-routing.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "bfcdb84bbaff424c820cec81c84c3e25e491503e66d7d4a17d7bab478001400b",
+      "bytes": 11380
+    },
+    {
+      "path": "references/scene-breakdown-and-production-planning.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "6b35941a4c75ea0804144c95253502b92419847c7567e1ca8b366d7ea15eed28",
+      "bytes": 12294
+    },
+    {
+      "path": "references/screenplay-drafting-and-formatting.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "5365855460219666fc0de14400a69e2bf3f26d305c3f9c796fec24afe2ea1d9d",
+      "bytes": 6554
+    },
+    {
+      "path": "references/skill-entrypoint-standard.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "cd1f8e8e549d208e6178d19f10701d7cb56da7f577a20a722d96077bf377711f",
+      "bytes": 10612
+    },
+    {
+      "path": "references/story-structure-and-outline-development.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "e911b4503e6e466121e44e2531753f0dff9e13a5902a0c1524aed8262422eb48",
+      "bytes": 7342
+    },
+    {
+      "path": "references/video-generation-run-management.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "b89203c8c5774a26bc7001406bb052fa00443f22448262b209daa553e729cc3a",
+      "bytes": 4453
+    },
+    {
+      "path": "references/world-bible-and-world-rules-management.md",
+      "role": "runtime_reference",
+      "required": true,
+      "sha256": "701c125c865c9f87999c9a9930ef1b8d99b34d1b9e9fbe0686674e4f467b6af6",
+      "bytes": 5086
+    },
+    {
+      "path": "schemas/film-project-workflow.schema.json",
+      "role": "schema_contract",
+      "required": true,
+      "sha256": "b16ef34cc09372911162ef5a851cfebec7d9978c69e0b61a1a5e1008f6211af6",
+      "bytes": 8408
+    },
+    {
+      "path": "schemas/skill-frontmatter.schema.json",
+      "role": "schema_contract",
+      "required": true,
+      "sha256": "e9e4593d43ea67c96e0c316cff5d7a99e72127ecedbdaf7a1098c95fc4cb73fb",
+      "bytes": 1952
+    },
+    {
+      "path": "scripts/package_tool.py",
+      "role": "validation_tooling",
+      "required": false,
+      "sha256": "bc8d1b9612f08f1b478e909bc43f11b264051930d518e2ba38a758f4c44e539a",
+      "bytes": 14841
+    },
+    {
+      "path": "scripts/validate_static_integrity.py",
+      "role": "validation_tooling",
+      "required": false,
+      "sha256": "6f92d5f434a4842335e6110b47c33fff2147b4b2cc019b916fddd58c9b514d89",
+      "bytes": 7076
+    },
+    {
+      "path": "templates/audio-continuity-record.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "814eaa0571bc8719e58aa03c123c127bdabf477ab655b85aaa8619e6d8c31fa2",
+      "bytes": 1156
+    },
+    {
+      "path": "templates/audio-design-issue-log.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "ed6931240963eb70f90c4b7467f7e3ab3c59a40528e2d86b464447bc27ee742e",
+      "bytes": 986
+    },
+    {
+      "path": "templates/character-identity-record.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "b493c39e6f2198ddd801e6b07da29109c9b417a7e1d612f408501b1196d28a75",
+      "bytes": 2518
+    },
+    {
+      "path": "templates/character-reference-sheet-specification.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "4319544af900a77e5aa12fd1766ef21b139465ee00f4fabc4e813b968ec5464a",
+      "bytes": 2121
+    },
+    {
+      "path": "templates/character-visual-design-brief.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "2af2665c8beb62c91fb203de6c400101edecf378f1ce90f7c604f2e8ae613d26",
+      "bytes": 2430
+    },
+    {
+      "path": "templates/character-voice-profile.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "e9fd7f9b5363263a9ad5dcb6e3512098f0e3f5f37a2904d329949ba944c04834",
+      "bytes": 1868
+    },
+    {
+      "path": "templates/cinematic-production-package-manifest.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "fea314378a3ef947b0f4f4a048f2cd799f80f794c98d2b87460dbb9e03c5b3f4",
+      "bytes": 2466
+    },
+    {
+      "path": "templates/cinematic-shot-record.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "ad917d8304bc6d706abdedf3da2f56d954f62a26d534a5b0e03c847ac72edaf8",
+      "bytes": 3476
+    },
+    {
+      "path": "templates/clip-continuity-handoff.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "a5a13c96c914d815cdbd2af33246d5188e8704452ea60515bf04b5715a1b490e",
+      "bytes": 2037
+    },
+    {
+      "path": "templates/clip-continuity-review.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "4b0aa1c6a74410ea5f41f6c3867048f4b88e05890ff1d43028aa9c5e6a1d6f33",
+      "bytes": 1493
+    },
+    {
+      "path": "templates/continuity-issue-report.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "f70cc776a79e08a9999fe38146531cce880a40a4dc6d365bfc497d095febee8b",
+      "bytes": 1892
+    },
+    {
+      "path": "templates/creative-decision-record.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "200969a7cfe7a9b2946e0553ac9ce53320abf50ab930011b25ad02c91b1e58ab",
+      "bytes": 1730
+    },
+    {
+      "path": "templates/dialogue-revision-report.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "12d7de206b02423fa03b2ed0d44ccc02b894035d9fb9cfa9d76fbfc8063770c8",
+      "bytes": 1390
+    },
+    {
+      "path": "templates/editorial-decision-and-issue-log.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "7709f69ee0efe380d87344502919b11602ed33db568f6c01e4b9f0e49a1bdb22",
+      "bytes": 988
+    },
+    {
+      "path": "templates/editorial-sequence-record.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "399492fe83a3358939148a9f876251226602a6bb6df44af23ee7659b287a27d6",
+      "bytes": 1523
+    },
+    {
+      "path": "templates/film-audio-design-plan.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "a9d8d65f84e78ac9c3f33554e7e0a42ea2465983370149adc16d2496348d3fe8",
+      "bytes": 3002
+    },
+    {
+      "path": "templates/film-character-bible.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "4f6a931909b23c032e25315193a9cac181bef523ddf668a8d420ce05b44ec3d0",
+      "bytes": 2200
+    },
+    {
+      "path": "templates/film-concept-assessment.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "e4add059af2a8d00d14a1219102650a18fa5972ebf21a5b04134a30ea99febe8",
+      "bytes": 1938
+    },
+    {
+      "path": "templates/film-concept-development-brief.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "805c2b10c0037e77e5b9a31c59b41b724865a438acc1d463ae21f6b88fb8642f",
+      "bytes": 2280
+    },
+    {
+      "path": "templates/film-continuity-ledger.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "4e5765ce5086b4134cf906086b09afd0bda69d78bc4660d5284997c14d4444cb",
+      "bytes": 2452
+    },
+    {
+      "path": "templates/film-editorial-plan.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "959838574a85294bb68e38bdc1293668edf8dcd4cf08eb7c7da53c2b23b5dfac",
+      "bytes": 3178
+    },
+    {
+      "path": "templates/film-location-bible.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "d24213f43248ee3cc4fdbe57b0d56dc075f41295281d039988cf1ca7a75f6cce",
+      "bytes": 1937
+    },
+    {
+      "path": "templates/film-logline-and-synopsis-package.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "36ba84339ef799f4cf4095e04b3a187d01cf177fcb6074dabbe2a07e80fe5c16",
+      "bytes": 2183
+    },
+    {
+      "path": "templates/film-pitch-brief.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "32403c4f6452faeda7c685066e29cc1e8e4636a0e77338ddff09f5aad81172f0",
+      "bytes": 1756
+    },
+    {
+      "path": "templates/film-post-production-status-report.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "4b92aa1ce5a63d8563864f382fc79d5865c7484a54515cb14c995ebe6dfd1765",
+      "bytes": 2085
+    },
+    {
+      "path": "templates/film-production-asset-registry.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "eacdf5919f2689189660aa2a79fd45756b4b4732d3c891f4377a3b6311e2a58e",
+      "bytes": 2046
+    },
+    {
+      "path": "templates/film-scene-breakdown.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "d77588a010937c3b32d428c4fedee24f9ed9439a7993a0ca11c3d5fad27651e9",
+      "bytes": 5297
+    },
+    {
+      "path": "templates/film-screenplay-draft.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "c63f008bd9f5dcc2038db9b1f8c3c623caa58523e572cdff1dc10b2515bce903",
+      "bytes": 1519
+    },
+    {
+      "path": "templates/film-screenplay-scene.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "633585e308ff971103b062609baf7c2cb8d9bcf70e5e46c99d4fd7f38f45e0c7",
+      "bytes": 1573
+    },
+    {
+      "path": "templates/film-shot-list.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "67e0fbf434ee13a796fa5e98816cb8cb29ef3564d689ca56ed9f5f61ffd33f32",
+      "bytes": 3125
+    },
+    {
+      "path": "templates/film-sound-cue-sheet.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "2f5359e3827a2d046b1ba4229715e28f1e93d2f01fdfbd962570a39b5392aa00",
+      "bytes": 1173
+    },
+    {
+      "path": "templates/film-story-beat-sheet.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "148cb8110773f68a28ed7d7d17217c02b24fbdb2be189f4cfb2491c277c81869",
+      "bytes": 2297
+    },
+    {
+      "path": "templates/film-story-outline.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "1704af4d54a34ceaf72d0ff2359778c4d07441970ce5041eb05831e66e58e955",
+      "bytes": 2758
+    },
+    {
+      "path": "templates/film-visual-look-bible.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "b0b9336c8cbe06dfd3da0f709b294523d46141fcc40a7c6320711d026e31fb1c",
+      "bytes": 2271
+    },
+    {
+      "path": "templates/film-world-bible.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "4f2ccc70935fd3648751bc6954038e7704702d26606ac1642e9c5f5362d274ac",
+      "bytes": 2605
+    },
+    {
+      "path": "templates/final-cut-and-finishing-handoff.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "37a63c81f5d955e9ecc491014eb1a2cac2d6bc141090ad1f748faeeb54c0f04d",
+      "bytes": 1458
+    },
+    {
+      "path": "templates/generated-clip-comparison-matrix.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "f2395139ea926152843896aea3bad7adad21d54994ef6d135da283fda738e445",
+      "bytes": 2066
+    },
+    {
+      "path": "templates/generated-clip-review-record.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "4e44d8efc2595b2e05d0297cc80552e163fbc556c1acb692fb36950a9c88972c",
+      "bytes": 3506
+    },
+    {
+      "path": "templates/generated-video-asset-manifest.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "48c6c12569c0d8b4e93f289e411f272eebd0102ec7b5587ed38451d636896f92",
+      "bytes": 1184
+    },
+    {
+      "path": "templates/generated-video-candidate-register.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "55792add3442e9cbeeec51e5208b1b96ae94db33a4e84402062859cc0eb5149c",
+      "bytes": 1354
+    },
+    {
+      "path": "templates/google-flow-prompt-package.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "6980a9e3d3fadb32ed80d88dc1c36fa8ab69c2cbeb0253c4f70d680d9bb8f857",
+      "bytes": 3353
+    },
+    {
+      "path": "templates/google-flow-video-prompt.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "0c1fc1f63a8ee8e40df921842c61685c4b7fd35e62f40c88845f5fc3aa5e8957",
+      "bytes": 2408
+    },
+    {
+      "path": "templates/location-design-record.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "56a7bd6c84c59c97ee4eece0d413129c3b3518f22a9299d7c4f8c8488377002a",
+      "bytes": 2406
+    },
+    {
+      "path": "templates/location-layout-reference-specification.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "21d84ac2d6c077278aab4d3288e70de83479deb74bd1f174f4dd1dc2e30292d3",
+      "bytes": 1772
+    },
+    {
+      "path": "templates/master-delivery-specification.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "ff1b23dcb2ff5fa6bd8e312885e5f5aa3312b96eb7783a2226cc9f0029e3ea96",
+      "bytes": 2207
+    },
+    {
+      "path": "templates/post-production-issue-and-dependency-register.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "99d7152acd0039ad68d48e32d4bdaef3c5618df78c3232967112993836b12f4d",
+      "bytes": 980
+    },
+    {
+      "path": "templates/production-asset-record.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "61ca992b395260d5bfc24fceeb7cbc2ff293c35f20c2b2b43d39064dd08daaf1",
+      "bytes": 2382
+    },
+    {
+      "path": "templates/profiles/advanced-production-profile.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "f846365077a813e0a14dd22a486dc386e901de7bd06eba92d0fe486043204d02",
+      "bytes": 3743
+    },
+    {
+      "path": "templates/profiles/minimal-production-profile.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "cf196b394d10812bd300a12659dc44ecd8ebb77333d0b2af8d93c4564f507e1f",
+      "bytes": 2929
+    },
+    {
+      "path": "templates/profiles/standard-production-profile.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "799b7d9f368a242d1073131ef1bb4e9487603ca9134ab49d6de48a1bf9de6075",
+      "bytes": 3528
+    },
+    {
+      "path": "templates/project-brief.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "6718c12da85fde11f47459e6b8baf3ff418c4b4b79bf34032fbfd58b962969cc",
+      "bytes": 3622
+    },
+    {
+      "path": "templates/scene-continuity-handoff.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "ca5987bf20e090f7bbf15ae7a39f1ff35970f05f46e6a69dcbccb0d689f01773",
+      "bytes": 1999
+    },
+    {
+      "path": "templates/scene-production-brief.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "fdd9792b7c75807bd5aa98e4269cf67475a510d03159d94078f9b1e24858adfe",
+      "bytes": 2518
+    },
+    {
+      "path": "templates/sequence-visual-matching-report.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "200b04a4c28d020505cff3fb519df05e2e44b11f0813efba69f203b6ccd435ea",
+      "bytes": 1845
+    },
+    {
+      "path": "templates/shot-color-grading-record.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "a50a19bc4fd08b0db803b5eb8c33b30ecfc25f4880316cab160d6180127e60ef",
+      "bytes": 1628
+    },
+    {
+      "path": "templates/video-generation-run-record.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "80644321fc6c08fd31f6ce2a861b419bdba09dc1e88c18c5821f77e92b4f70ee",
+      "bytes": 2912
+    },
+    {
+      "path": "templates/video-sequence-continuity-map.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "34bc9bddbcfaefbff9e5f60b29111a132fc4bb9f7c72a56326d2936c50db460a",
+      "bytes": 2971
+    },
+    {
+      "path": "templates/visual-finishing-issue-log.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "799f73b42fd0b18b880529b0f5e357624daf90db870e344f4b2fd018445f577d",
+      "bytes": 917
+    },
+    {
+      "path": "templates/world-rule-record.md",
+      "role": "production_template",
+      "required": false,
+      "sha256": "553e6793f1b79bb44ea9ac4a9e95f5b4073f7bf05aba6b2f08d925338f10e0ce",
+      "bytes": 1865
+    },
+    {
+      "path": "tests/adversarial/test_adversarial_robustness.py",
+      "role": "test_suite",
+      "required": false,
+      "sha256": "95a2e2f426de02b7ecb01151050bbd77fc900caa1cb9801c95511e98c936b4f2",
+      "bytes": 4066
+    },
+    {
+      "path": "tests/fixtures/adversarial-robustness-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "40ca9e850e88f7906b030547f5c197b86c573fb7c3a2b593dba8fc0bcce17959",
+      "bytes": 10503
+    },
+    {
+      "path": "tests/fixtures/capability-mode-fallback-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "8c450965e4d25bfe526d2446db8ce1f1a83632190f0661b227148171934faac9",
+      "bytes": 17143
+    },
+    {
+      "path": "tests/fixtures/character-bible-identity-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "e168ef783217e91e48c8c3ea20a73586d814896d08065cfe896a3cdf0d57ba96",
+      "bytes": 20124
+    },
+    {
+      "path": "tests/fixtures/character-visual-design-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "a025b1adf6357b11bbf6789726007dee0f079933648ef9574db0f9aee61bfeca",
+      "bytes": 20164
+    },
+    {
+      "path": "tests/fixtures/cinematic-audio-planning-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "bdc4af8552b51e53133df18c4d094e60fc3344c9285f5c4dc0e69a8e779de0c2",
+      "bytes": 11800
+    },
+    {
+      "path": "tests/fixtures/cinematic-production-pipeline-integration-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "02cfc87a02f42fe5e6f3f85314dca9485b99eb775d64bba5620bbf17608920cf",
+      "bytes": 12773
+    },
+    {
+      "path": "tests/fixtures/cinematography-shot-planning-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "d400576b2474e876fbbe31971da972b0b97602ce8bdb8866abe6c2867e87c0d2",
+      "bytes": 12598
+    },
+    {
+      "path": "tests/fixtures/color-grading-and-visual-consistency-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "d935cf04a408232ca579c8572b1f201af0e49758dbd30a1fa73bf2b3460ed991",
+      "bytes": 11947
+    },
+    {
+      "path": "tests/fixtures/core-skill-integration-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "733bf9b46b7f87d1e91f23fb2e5c466200989e40f497e6a5650ce4a2c341c322",
+      "bytes": 24546
+    },
+    {
+      "path": "tests/fixtures/creative-approval-canon-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "8068b776975ae4d8cf485616f1a28d85f3841ef86cd3510f944e3381aef17296",
+      "bytes": 19108
+    },
+    {
+      "path": "tests/fixtures/cross-clip-continuity-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "432084ac7b6f993b6d6920d10b93b2aaa0c139857ed47d6425d041f04ea77c9b",
+      "bytes": 13264
+    },
+    {
+      "path": "tests/fixtures/dialogue-character-voice-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "3cc69ed9b578ced2ea9145dc0c8ef56a19b582fd18a830016ac0c043d8a3f361",
+      "bytes": 19074
+    },
+    {
+      "path": "tests/fixtures/editorial-planning-and-assembly-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "1c2173e21b4240a6a4d50d63be389753c4361bb397476c00b23580fbc2474d53",
+      "bytes": 11859
+    },
+    {
+      "path": "tests/fixtures/film-concept-development-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "ec9e11385dd4456008954cbab3c2c08412fc02443c31c2a980f6a54463372e3f",
+      "bytes": 21510
+    },
+    {
+      "path": "tests/fixtures/film-project-workflow-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "c962003c6ca1a3219d1ed2def3d73026032dbf94e5e8556c527e8c5f0e394fe8",
+      "bytes": 24060
+    },
+    {
+      "path": "tests/fixtures/functional-workflow-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "ef024b9f729ae1048fed0bcd20d0d994b10b0ca72a60729e36698424617849a9",
+      "bytes": 20220
+    },
+    {
+      "path": "tests/fixtures/generated-clip-review-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "bd3f59a8344559fefdedebfaafb5e5f3a426f6133d7b73652c64e318ea5be5ad",
+      "bytes": 12615
+    },
+    {
+      "path": "tests/fixtures/global-continuity-management-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "5d5dcded07f919abcbc4dc4f89032ad481cf9f8989a178d2cf2188947a81418d",
+      "bytes": 21986
+    },
+    {
+      "path": "tests/fixtures/google-flow-prompt-engineering-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "1cbafd25f0b8cab612dfe3b1b88eb16b9830877a70bc4a936992fbfa9d01c0cb",
+      "bytes": 13388
+    },
+    {
+      "path": "tests/fixtures/integrated-post-production-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "64433870a8ada6d69a97ebba26148f1d0e52c4be3e68463e5815c8274c43c840",
+      "bytes": 11447
+    },
+    {
+      "path": "tests/fixtures/integration-pipeline-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "492038b3fcc549b482f97be66a3059afe81f5fac3242af3ea6a61d1926bf7a26",
+      "bytes": 8778
+    },
+    {
+      "path": "tests/fixtures/integration-revision-propagation-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "61e8b96e27b3ae677be42e8c14b4458b35e8e1fb483a5ec538e962d661e399ee",
+      "bytes": 3226
+    },
+    {
+      "path": "tests/fixtures/location-bible-spatial-design-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "0cc624e32e7d1b0cc7ecddb0d5c48ad3d7294c507bc61ad55dca3a23d8ea0608",
+      "bytes": 19742
+    },
+    {
+      "path": "tests/fixtures/logline-synopsis-pitch-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "3f4dbe8687e449926c780c5dd8e1cffcc3de5f6f23ed32d4fb31f60c1a48faa0",
+      "bytes": 19481
+    },
+    {
+      "path": "tests/fixtures/package-integrity-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "767538c5b2aae479cc6c7c1d733c83f75e3dac28851217ecc87f361b4b2435e1",
+      "bytes": 3348
+    },
+    {
+      "path": "tests/fixtures/production-asset-registry-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "2ce4c8593b98ca5beba6abfffc6ad7667feccaa626d0b20c62febbad3a219231",
+      "bytes": 18321
+    },
+    {
+      "path": "tests/fixtures/qa-strategy-and-traceability-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "3d63c9dbc75d940a0c23c9d6ca2231c51d546f574d1fbe770647dabe8a713e86",
+      "bytes": 9897
+    },
+    {
+      "path": "tests/fixtures/release-candidate-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "816674688f04bdf90682659b8b34921e27ffba669eb625f8169e32a759430007",
+      "bytes": 3136
+    },
+    {
+      "path": "tests/fixtures/scene-production-planning-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "133108db27bce5fedc8472b1bb228333ca1a0166e7c2bc04a458f1b7f39fbae3",
+      "bytes": 13921
+    },
+    {
+      "path": "tests/fixtures/screenplay-drafting-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "47f5bd375b286b16c8481a808715789ec082e6ad61104ec0a1b4c1158fa9b2b0",
+      "bytes": 20237
+    },
+    {
+      "path": "tests/fixtures/skill-frontmatter-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "ea066f7a16f7fe8d40e9e7d57f91d8de1141b25d17af8b41bd28158eb0e99f89",
+      "bytes": 11546
+    },
+    {
+      "path": "tests/fixtures/static-resource-integrity-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "928abd7951a480b80e2244a20c0210f5aabed3fea9a409456425bef084c8a389",
+      "bytes": 7168
+    },
+    {
+      "path": "tests/fixtures/story-structure-outline-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "224dd7a769313c64b6fd1b09fd8a5f58ab7728361cd532bbf57baabb6cc940f0",
+      "bytes": 19418
+    },
+    {
+      "path": "tests/fixtures/video-generation-run-management-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "c3981baa869310346f88b08ac1fe48c340ea002c5143a2aa47ddde4eb78c57ca",
+      "bytes": 11765
+    },
+    {
+      "path": "tests/fixtures/world-bible-world-rules-cases.json",
+      "role": "test_fixture",
+      "required": false,
+      "sha256": "4f67b534c4cb88ac32bb045f08d01fc587ea3942123cbff9b33047567cabead2",
+      "bytes": 20056
+    },
+    {
+      "path": "tests/functional/test_functional_contracts.py",
+      "role": "test_suite",
+      "required": false,
+      "sha256": "d725454caff83321902056eae0f40a2d6fabab6320ddcbd93059208f2eeed1e0",
+      "bytes": 5744
+    },
+    {
+      "path": "tests/integration/test_pipeline_integration.py",
+      "role": "test_suite",
+      "required": false,
+      "sha256": "cd589eeb9de19794b159b2e2a7b02b52ad0dc10037e102e78d9534e796d0f2c3",
+      "bytes": 6538
+    },
+    {
+      "path": "tests/packaging/test_packaging.py",
+      "role": "test_suite",
+      "required": false,
+      "sha256": "f8ccf835c2fa5aef2fd07fb2cce2c63c60773fcee81511c83903ea65d7d8c182",
+      "bytes": 2296
+    },
+    {
+      "path": "tests/packaging/test_release_candidate.py",
+      "role": "test_suite",
+      "required": false,
+      "sha256": "b97969a8605d12cdbc85a13164ac7834732077a4f8e675fdafce589efd083a65",
+      "bytes": 2196
+    }
+  ]
+}

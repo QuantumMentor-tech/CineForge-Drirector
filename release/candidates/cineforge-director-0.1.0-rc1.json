@@ -1,0 +1,17 @@
+{
+  "project_id": "cineforge-director",
+  "candidate_id": "0.1.0-rc1",
+  "skill_metadata_version": "0.1.0",
+  "candidate_status": "RELEASE_CANDIDATE_ASSEMBLED (not official release)",
+  "package_format": "zip",
+  "archive_path": "release/candidates/cineforge-director-0.1.0-rc1.zip",
+  "archive_bytes": 1173211,
+  "archive_sha256": "9e9c12313f90f9b34e1e58fbb639db03f4fadad2c0a0c6c332fe75540ea87296",
+  "manifest_file_count": 173,
+  "source_snapshot": "working-tree (git not initialized)",
+  "reproducibility_note": "Deterministic entry ordering and fixed ZIP timestamp (2026-12-01 00:00:00).",
+  "limitations": [
+    "No LICENSE file present in repository",
+    "Live AI host import and live Google Flow UI checks NOT RUN"
+  ]
+}

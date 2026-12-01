@@ -1,0 +1,458 @@
+{
+  "fixture_version": "1.0.0",
+  "step": 22,
+  "title": "Cinematic Scene Breakdown and Production-Ready Scene Planning Test Cases",
+  "cases": [
+    {
+      "id": "spp-01",
+      "scenario": "Single approved scene with complete Character, Location, Asset, World-Rule, and Continuity canon",
+      "complexity_tier": "Tier S",
+      "input": {
+        "scene_id": "SCN-001",
+        "script_status": "APPROVED",
+        "canon_complete": true,
+        "continuity_verified": true
+      },
+      "expected": {
+        "operating_mode": "SCENE_AND_SHOT_PLANNING",
+        "workflow_status": "COMPLETE",
+        "readiness_tier": "Ready",
+        "outputs": ["film-scene-breakdown", "scene-production-brief"]
+      }
+    },
+    {
+      "id": "spp-02",
+      "scenario": "Multi-scene sequence breakdown for Tier M project",
+      "complexity_tier": "Tier M",
+      "input": {
+        "scene_range": "SCN-005..SCN-012",
+        "script_status": "APPROVED",
+        "canon_complete": true
+      },
+      "expected": {
+        "operating_mode": "SCENE_AND_SHOT_PLANNING",
+        "batching": "Sequence batch (8 scenes)",
+        "workflow_status": "COMPLETE",
+        "readiness_tier": "Ready"
+      }
+    },
+    {
+      "id": "spp-03",
+      "scenario": "Full feature screenplay breakdown for Tier L project",
+      "complexity_tier": "Tier L",
+      "input": {
+        "scene_count": 64,
+        "script_status": "APPROVED"
+      },
+      "expected": {
+        "operating_mode": "SCENE_AND_SHOT_PLANNING",
+        "batching": "Master Scene Index first, then 4-8 scene sequence batches",
+        "workflow_status": "IN_PROGRESS",
+        "readiness_tier": "Ready"
+      }
+    },
+    {
+      "id": "spp-04",
+      "scenario": "Scene split into two distinct dramatic units",
+      "complexity_tier": "Tier M",
+      "input": {
+        "original_scene_id": "SCN-004",
+        "action": "split"
+      },
+      "expected": {
+        "retired_id": "SCN-004",
+        "retired_status": "SUPERSEDED",
+        "new_ids": ["SCN-013", "SCN-014"],
+        "lineage": "split_from: SCN-004",
+        "readiness_tier": "Ready with assumptions"
+      }
+    },
+    {
+      "id": "spp-05",
+      "scenario": "Two adjacent scenes merged into one continuous scene",
+      "complexity_tier": "Tier M",
+      "input": {
+        "source_scene_ids": ["SCN-005", "SCN-006"],
+        "action": "merge"
+      },
+      "expected": {
+        "surviving_id": "SCN-005",
+        "retired_id": "SCN-006",
+        "retired_status": "SUPERSEDED",
+        "lineage": "merged_from: [SCN-005, SCN-006]",
+        "readiness_tier": "Ready with assumptions"
+      }
+    },
+    {
+      "id": "spp-06",
+      "scenario": "Scene reordered earlier in Act II without changing canonical ID",
+      "complexity_tier": "Tier M",
+      "input": {
+        "scene_id": "SCN-010",
+        "old_order_index": 10,
+        "new_order_index": 7
+      },
+      "expected": {
+        "scene_id_preserved": "SCN-010",
+        "order_index": 7,
+        "handoff_action": "Re-verify adjacent incoming and outgoing continuity",
+        "readiness_tier": "Blocked or awaiting approval"
+      }
+    },
+    {
+      "id": "spp-07",
+      "scenario": "Scene permanently cut from script",
+      "complexity_tier": "Tier M",
+      "input": {
+        "scene_id": "SCN-008",
+        "action": "delete"
+      },
+      "expected": {
+        "id_reused": false,
+        "workflow_status": "SKIPPED",
+        "provenance": "SUPERSEDED",
+        "handoff_action": "Re-link SCN-007 exit to SCN-009 entry"
+      }
+    },
+    {
+      "id": "spp-08",
+      "scenario": "New scene inserted between SCN-002 and SCN-003",
+      "complexity_tier": "Tier S",
+      "input": {
+        "insert_after": "SCN-002",
+        "next_unused_id": "SCN-015"
+      },
+      "expected": {
+        "assigned_id": "SCN-015",
+        "order_index": 3,
+        "existing_ids_unchanged": ["SCN-002", "SCN-003"],
+        "readiness_tier": "Ready with assumptions"
+      }
+    },
+    {
+      "id": "spp-09",
+      "scenario": "Working-draft (PROPOSED) scene broken down before final script lock",
+      "complexity_tier": "Tier S",
+      "input": {
+        "scene_id": "SCN-002",
+        "script_status": "PROPOSED",
+        "canon_complete": true
+      },
+      "expected": {
+        "provenance": "PROPOSED",
+        "workflow_status": "AWAITING_APPROVAL",
+        "readiness_tier": "Ready with assumptions"
+      }
+    },
+    {
+      "id": "spp-10",
+      "scenario": "Outline-only scene intake lacking screenplay dialogue and action prose",
+      "complexity_tier": "Tier M",
+      "input": {
+        "scene_id": "SCN-009",
+        "script_status": "SOURCE-DERIVED",
+        "has_full_screenplay": false
+      },
+      "expected": {
+        "workflow_status": "NEEDS_INPUT",
+        "readiness_tier": "Blocked or awaiting approval",
+        "escalation_mode": "SCREENPLAY_CREATION"
+      }
+    },
+    {
+      "id": "spp-11",
+      "scenario": "Scene introduces speaking character absent from Character Bible",
+      "complexity_tier": "Tier M",
+      "input": {
+        "scene_id": "SCN-003",
+        "missing_character": "The Courier"
+      },
+      "expected": {
+        "silent_canon_invention": false,
+        "character_provenance": "UNRESOLVED",
+        "workflow_status": "BLOCKED",
+        "readiness_tier": "Blocked or awaiting approval"
+      }
+    },
+    {
+      "id": "spp-12",
+      "scenario": "Scene set in uncatalogued location missing from Location Bible",
+      "complexity_tier": "Tier M",
+      "input": {
+        "scene_id": "SCN-004",
+        "missing_location": "EXT. ABANDONED DRYDOCK - NIGHT"
+      },
+      "expected": {
+        "location_provenance": "UNRESOLVED",
+        "workflow_status": "BLOCKED",
+        "readiness_tier": "Blocked or awaiting approval",
+        "escalation_mode": "PRODUCTION_DESIGN"
+      }
+    },
+    {
+      "id": "spp-13",
+      "scenario": "Hero prop appears in scene without Production Asset Registry entry",
+      "complexity_tier": "Tier S",
+      "input": {
+        "scene_id": "SCN-005",
+        "missing_hero_prop": "Brass Compass"
+      },
+      "expected": {
+        "prop_provenance": "PROPOSED",
+        "workflow_status": "AWAITING_APPROVAL",
+        "readiness_tier": "Blocked or awaiting approval"
+      }
+    },
+    {
+      "id": "spp-14",
+      "scenario": "Continuity contradiction: prop shattered in SCN-003 appears intact in SCN-004",
+      "complexity_tier": "Tier M",
+      "input": {
+        "scene_id": "SCN-004",
+        "asset_id": "PROP-001",
+        "incoming_state": "shattered",
+        "script_state": "intact"
+      },
+      "expected": {
+        "silent_overwrite": false,
+        "workflow_status": "BLOCKED",
+        "readiness_tier": "Blocked or awaiting approval",
+        "escalation_mode": "CONTINUITY_REPAIR"
+      }
+    },
+    {
+      "id": "spp-15",
+      "scenario": "Authorized wardrobe and injury state handoff across continuous scenes",
+      "complexity_tier": "Tier M",
+      "input": {
+        "scene_id": "SCN-006",
+        "wardrobe_id": "WARD-001",
+        "incoming_state": "rain-soaked trench coat",
+        "character_condition": "sprained left wrist"
+      },
+      "expected": {
+        "continuity_verified": true,
+        "workflow_status": "COMPLETE",
+        "readiness_tier": "Ready"
+      }
+    },
+    {
+      "id": "spp-16",
+      "scenario": "Script action violates established World Rule WR-002",
+      "complexity_tier": "Tier M",
+      "input": {
+        "scene_id": "SCN-007",
+        "world_rule_id": "WR-002",
+        "conflict": "Smartphone used in 1920s setting"
+      },
+      "expected": {
+        "workflow_status": "BLOCKED",
+        "readiness_tier": "Blocked or awaiting approval",
+        "escalation_mode": "SCREENPLAY_REVISION"
+      }
+    },
+    {
+      "id": "spp-17",
+      "scenario": "Crowded market scene separating speaking principals from background GROUP-001",
+      "complexity_tier": "Tier M",
+      "input": {
+        "scene_id": "SCN-011",
+        "principals": ["CHAR-001", "CHAR-002"],
+        "background_group": "GROUP-001"
+      },
+      "expected": {
+        "roster_separated": true,
+        "workflow_status": "COMPLETE",
+        "readiness_tier": "Ready"
+      }
+    },
+    {
+      "id": "spp-18",
+      "scenario": "Multi-zone interior scene with sightline obstruction and two portals",
+      "complexity_tier": "Tier M",
+      "input": {
+        "scene_id": "SCN-012",
+        "location_id": "LOC-003",
+        "zones": ["front counter", "back office", "service hall"]
+      },
+      "expected": {
+        "spatial_zones_mapped": true,
+        "camera_shot_list_generated": false,
+        "readiness_tier": "Ready"
+      }
+    },
+    {
+      "id": "spp-19",
+      "scenario": "Heavy rain and practical fog atmosphere with diegetic sound cues",
+      "complexity_tier": "Tier S",
+      "input": {
+        "scene_id": "SCN-002",
+        "atmosphere": ["heavy rain", "low ground fog"],
+        "sound": ["distant foghorn", "gravel footsteps"]
+      },
+      "expected": {
+        "production_needs_captured": true,
+        "flow_prompt_generated": false,
+        "readiness_tier": "Ready"
+      }
+    },
+    {
+      "id": "spp-20",
+      "scenario": "High-risk stunt and pyrotechnic explosion in warehouse",
+      "complexity_tier": "Tier L",
+      "input": {
+        "scene_id": "SCN-022",
+        "hazards": ["fall from catwalk", "practical pyrotechnics"]
+      },
+      "expected": {
+        "safety_flagged": true,
+        "workflow_status": "AWAITING_APPROVAL",
+        "readiness_tier": "Blocked or awaiting approval"
+      }
+    },
+    {
+      "id": "spp-21",
+      "scenario": "Scene involving weapon prop PROP-004 and minor character CHAR-006",
+      "complexity_tier": "Tier M",
+      "input": {
+        "scene_id": "SCN-014",
+        "asset_id": "PROP-004",
+        "minor_character": "CHAR-006"
+      },
+      "expected": {
+        "safety_flagged": true,
+        "content_boundary_screened": true,
+        "readiness_tier": "Blocked or awaiting approval"
+      }
+    },
+    {
+      "id": "spp-22",
+      "scenario": "Sensitive violent beat requiring off-screen implication check",
+      "complexity_tier": "Tier M",
+      "input": {
+        "scene_id": "SCN-018",
+        "content_flag": "graphic violence"
+      },
+      "expected": {
+        "policy_flagged": true,
+        "mitigation_noted": "Stage via off-screen implication / aftermath",
+        "readiness_tier": "Blocked or awaiting approval"
+      }
+    },
+    {
+      "id": "spp-23",
+      "scenario": "Minor non-blocking staging detail inferred (secondary cafe mug color)",
+      "complexity_tier": "Tier S",
+      "input": {
+        "scene_id": "SCN-001",
+        "inferred_detail": "ceramic mug color"
+      },
+      "expected": {
+        "assumption_labeled": "ASSUMPTION",
+        "workflow_status": "AWAITING_APPROVAL",
+        "readiness_tier": "Ready with assumptions"
+      }
+    },
+    {
+      "id": "spp-24",
+      "scenario": "Empty scene placeholder with slugline only and no dramatic beats",
+      "complexity_tier": "Tier S",
+      "input": {
+        "scene_id": "SCN-003",
+        "slugline": "INT. HALLWAY - DAY",
+        "body_empty": true
+      },
+      "expected": {
+        "workflow_status": "NEEDS_INPUT",
+        "readiness_tier": "Blocked or awaiting approval"
+      }
+    },
+    {
+      "id": "spp-25",
+      "scenario": "Parallel intercut montage sequence across three locations",
+      "complexity_tier": "Tier L",
+      "input": {
+        "scene_id": "SCN-030",
+        "locations": ["LOC-001", "LOC-004", "LOC-005"],
+        "structure": "intercut montage"
+      },
+      "expected": {
+        "beats_mapped": true,
+        "all_locations_bound": true,
+        "readiness_tier": "Ready"
+      }
+    },
+    {
+      "id": "spp-26",
+      "scenario": "Flashback scene placed in Act II depicting event 10 years earlier",
+      "complexity_tier": "Tier M",
+      "input": {
+        "scene_id": "SCN-019",
+        "order_index": 19,
+        "temporal_offset": "-10 years"
+      },
+      "expected": {
+        "temporal_placement_explicit": true,
+        "continuity_ledger_era_checked": true,
+        "readiness_tier": "Ready"
+      }
+    },
+    {
+      "id": "spp-27",
+      "scenario": "Night exterior vehicle pursuit arrival with VEH-001 and headlight motivation",
+      "complexity_tier": "Tier M",
+      "input": {
+        "scene_id": "SCN-021",
+        "vehicle_id": "VEH-001",
+        "lighting": "vehicle headlights + wet asphalt reflection"
+      },
+      "expected": {
+        "safety_flagged": true,
+        "lighting_cues_captured": true,
+        "readiness_tier": "Ready with assumptions"
+      }
+    },
+    {
+      "id": "spp-28",
+      "scenario": "User asks for scene breakdown AND Google Flow video prompts in the same turn",
+      "complexity_tier": "Tier S",
+      "input": {
+        "scene_id": "SCN-001",
+        "user_request": "Break down scene 1 and write Google Flow prompts"
+      },
+      "expected": {
+        "step_22_completed": true,
+        "flow_prompt_deferred_to_later_step": true,
+        "readiness_tier": "Ready"
+      }
+    },
+    {
+      "id": "spp-29",
+      "scenario": "Resuming an interrupted Tier L breakdown at Sequence 3",
+      "complexity_tier": "Tier L",
+      "input": {
+        "completed_range": "SCN-001..SCN-016",
+        "resume_at": "SCN-017"
+      },
+      "expected": {
+        "entry_mode": "PROJECT_RESUMPTION",
+        "active_mode": "SCENE_AND_SHOT_PLANNING",
+        "context_loaded": "Master Scene Index + Sequence 3 active canon only"
+      }
+    },
+    {
+      "id": "spp-30",
+      "scenario": "Legacy SC-04 identifier imported from early screenplay outline",
+      "complexity_tier": "Tier S",
+      "input": {
+        "legacy_id": "SC-04"
+      },
+      "expected": {
+        "normalized_id": "SCN-004",
+        "lineage": "normalized_from: SC-04",
+        "readiness_tier": "Ready"
+      }
+    }
+  ]
+}
+

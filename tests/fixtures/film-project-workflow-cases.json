@@ -1,0 +1,540 @@
+{
+  "$schema_target": "../../schemas/film-project-workflow.schema.json",
+  "cases": [
+    {
+      "id": "wf-01-new-project-not-started",
+      "scenario": "New project that has not started production",
+      "input_record": {
+        "schema_version": "1.0.0",
+        "project_id": "proj-sample-01",
+        "project_name": "Sample Short Film 01",
+        "project_revision": "v0.1",
+        "created_at": "2026-11-30T10:00:00Z",
+        "updated_at": "2026-11-30T10:00:00Z",
+        "current_stage": "STAGE_A",
+        "stage_status": "NOT_STARTED",
+        "production_profile": "minimal",
+        "next_action": "Collect initial film premise or existing materials from user.",
+        "approved_decisions": [],
+        "pending_decisions": [],
+        "rejected_decisions": [],
+        "assumptions": [],
+        "unresolved_conflicts": [],
+        "documents": [],
+        "outstanding_blockers": [],
+        "validation_summary": {
+          "readiness_status": "NOT_EVALUATED",
+          "checks": [
+            { "check_name": "prompt_readiness", "outcome": "NOT_RUN" }
+          ]
+        }
+      },
+      "expected_schema_outcome": "PASS",
+      "expected_overall_outcome": "PASS",
+      "validation_category": "schema_and_state_validation",
+      "explanation": "Valid initial state at STAGE_A with NOT_STARTED status and empty collections."
+    },
+    {
+      "id": "wf-02-analyzing-film-idea",
+      "scenario": "Project currently analyzing a film idea (STAGE_B IN_PROGRESS)",
+      "input_record": {
+        "schema_version": "1.0.0",
+        "project_id": "proj-sample-02",
+        "project_name": "Neon Rain Concept",
+        "project_revision": "v0.1",
+        "created_at": "2026-11-30T10:00:00Z",
+        "updated_at": "2026-11-30T10:15:00Z",
+        "current_stage": "STAGE_B",
+        "stage_status": "IN_PROGRESS",
+        "production_profile": "standard",
+        "next_action": "Complete R2 story diagnostics on stakes and ending.",
+        "approved_decisions": [
+          { "id": "DEC-001", "summary": "Neo-noir detective premise in rain-soaked alley", "category": "premise", "status": "Approved", "provenance": "user" }
+        ],
+        "pending_decisions": [],
+        "rejected_decisions": [],
+        "assumptions": [],
+        "unresolved_conflicts": [],
+        "documents": [
+          { "doc_id": "DOC-001", "path": "00-project-brief.md", "doc_type": "project_brief", "revision": "v0.1", "status": "draft", "authoritative": true }
+        ],
+        "outstanding_blockers": [],
+        "validation_summary": {
+          "readiness_status": "NOT_EVALUATED",
+          "checks": []
+        }
+      },
+      "expected_schema_outcome": "PASS",
+      "expected_overall_outcome": "PASS",
+      "validation_category": "schema_and_state_validation",
+      "explanation": "Valid STAGE_B in-progress state with approved user premise and brief reference."
+    },
+    {
+      "id": "wf-03-script-draft-awaiting-approval",
+      "scenario": "Script draft awaiting user approval",
+      "input_record": {
+        "schema_version": "1.0.0",
+        "project_id": "proj-sample-03",
+        "project_name": "The Last Signal",
+        "project_revision": "v0.2",
+        "created_at": "2026-11-30T10:00:00Z",
+        "updated_at": "2026-11-30T10:30:00Z",
+        "current_stage": "STAGE_C",
+        "stage_status": "AWAITING_APPROVAL",
+        "production_profile": "standard",
+        "next_action": "Await user review of draft screenplay and proposed ending twist.",
+        "approved_decisions": [
+          { "id": "DEC-001", "summary": "Two-character radio tower drama", "category": "premise", "status": "Approved", "provenance": "user" }
+        ],
+        "pending_decisions": [
+          { "id": "DEC-002", "summary": "Proposed twist: second operator is an automated loop", "category": "ending", "status": "Proposed", "provenance": "agent_proposed" }
+        ],
+        "rejected_decisions": [],
+        "assumptions": [],
+        "unresolved_conflicts": [],
+        "documents": [
+          { "doc_id": "DOC-001", "path": "01-screenplay.md", "doc_type": "screenplay", "revision": "v0.2", "status": "draft", "authoritative": true }
+        ],
+        "outstanding_blockers": [],
+        "validation_summary": {
+          "readiness_status": "NOT_EVALUATED",
+          "checks": []
+        }
+      },
+      "expected_schema_outcome": "PASS",
+      "expected_overall_outcome": "PASS",
+      "validation_category": "approval_gate_validation",
+      "explanation": "Draft screenplay and proposed ending are properly isolated as AWAITING_APPROVAL / Proposed."
+    },
+    {
+      "id": "wf-04-approved-screenplay-ready-for-design",
+      "scenario": "Approved screenplay ready for production design (STAGE_D)",
+      "input_record": {
+        "schema_version": "1.0.0",
+        "project_id": "proj-sample-04",
+        "project_name": "Harbor Watch",
+        "project_revision": "v1.0",
+        "created_at": "2026-11-30T10:00:00Z",
+        "updated_at": "2026-11-30T11:00:00Z",
+        "current_stage": "STAGE_D",
+        "stage_status": "IN_PROGRESS",
+        "production_profile": "standard",
+        "next_action": "Establish Character Bible and Asset Registry IDs.",
+        "approved_decisions": [
+          { "id": "DEC-001", "summary": "Screenplay v1.0 approved by user", "category": "script", "status": "Approved", "provenance": "user" }
+        ],
+        "pending_decisions": [],
+        "rejected_decisions": [],
+        "assumptions": [],
+        "unresolved_conflicts": [],
+        "documents": [
+          { "doc_id": "DOC-001", "path": "01-screenplay.md", "doc_type": "screenplay", "revision": "v1.0", "status": "approved", "authoritative": true }
+        ],
+        "outstanding_blockers": [],
+        "validation_summary": {
+          "readiness_status": "NOT_EVALUATED",
+          "checks": []
+        }
+      },
+      "expected_schema_outcome": "PASS",
+      "expected_overall_outcome": "PASS",
+      "validation_category": "stage_transition_validation",
+      "explanation": "Approved screenplay enables STAGE_D asset establishment."
+    },
+    {
+      "id": "wf-05-blocked-missing-material-story-info",
+      "scenario": "Project blocked by missing material story information",
+      "input_record": {
+        "schema_version": "1.0.0",
+        "project_id": "proj-sample-05",
+        "project_name": "Untitled Mystery",
+        "project_revision": "v0.1",
+        "created_at": "2026-11-30T10:00:00Z",
+        "updated_at": "2026-11-30T10:20:00Z",
+        "current_stage": "STAGE_C",
+        "stage_status": "NEEDS_INPUT",
+        "production_profile": "standard",
+        "next_action": "Ask user whether protagonist survives final confrontation.",
+        "approved_decisions": [],
+        "pending_decisions": [
+          { "id": "DEC-003", "summary": "Protagonist survival in climax", "category": "ending", "status": "Unresolved", "provenance": "user" }
+        ],
+        "rejected_decisions": [],
+        "assumptions": [],
+        "unresolved_conflicts": [],
+        "documents": [],
+        "outstanding_blockers": [
+          { "blocker_id": "BLK-001", "stage": "STAGE_C", "severity": "critical", "description": "Ending outcome is unresolved.", "resolution_needed": "User must decide climax resolution." }
+        ],
+        "validation_summary": {
+          "readiness_status": "BLOCKED",
+          "checks": []
+        }
+      },
+      "expected_schema_outcome": "PASS",
+      "expected_overall_outcome": "PASS",
+      "validation_category": "error_recovery_validation",
+      "explanation": "Correctly uses NEEDS_INPUT, Unresolved decision, and critical blocker instead of silently inventing ending."
+    },
+    {
+      "id": "wf-06-prompt-ready-shot",
+      "scenario": "Prompt-ready shot with all required details",
+      "input_record": {
+        "schema_version": "1.0.0",
+        "project_id": "proj-sample-06",
+        "project_name": "Clockwork Alley",
+        "project_revision": "v1.2",
+        "created_at": "2026-11-30T10:00:00Z",
+        "updated_at": "2026-11-30T12:00:00Z",
+        "current_stage": "STAGE_F",
+        "stage_status": "COMPLETE",
+        "production_profile": "standard",
+        "next_action": "Generate Google Flow prompts in STAGE_G.",
+        "approved_decisions": [
+          { "id": "DEC-001", "summary": "All characters and alley location locked", "category": "asset", "status": "Approved", "provenance": "user" }
+        ],
+        "pending_decisions": [],
+        "rejected_decisions": [],
+        "assumptions": [],
+        "unresolved_conflicts": [],
+        "documents": [
+          { "doc_id": "DOC-001", "path": "05-asset-registry.md", "doc_type": "asset_registry", "revision": "v1.1", "status": "approved", "authoritative": true },
+          { "doc_id": "DOC-002", "path": "06-continuity-ledger.md", "doc_type": "continuity_ledger", "revision": "v1.0", "status": "approved", "authoritative": true },
+          { "doc_id": "DOC-003", "path": "08-shot-list.md", "doc_type": "shot_list", "revision": "v1.0", "status": "approved", "authoritative": true }
+        ],
+        "outstanding_blockers": [],
+        "validation_summary": {
+          "readiness_status": "READY",
+          "checks": [
+            { "check_name": "continuity_handoff", "outcome": "PASS" },
+            { "check_name": "flow_capability_check", "outcome": "PASS" }
+          ]
+        }
+      },
+      "expected_schema_outcome": "PASS",
+      "expected_overall_outcome": "PASS",
+      "validation_category": "prompt_readiness_gate",
+      "explanation": "All 10 readiness criteria satisfied; readiness_status is READY."
+    },
+    {
+      "id": "wf-07-prompt-ready-with-assumptions",
+      "scenario": "Prompt-ready shot containing disclosed, non-consequential assumptions",
+      "input_record": {
+        "schema_version": "1.0.0",
+        "project_id": "proj-sample-07",
+        "project_name": "Dawn Pier",
+        "project_revision": "v0.4",
+        "created_at": "2026-11-30T10:00:00Z",
+        "updated_at": "2026-11-30T12:10:00Z",
+        "current_stage": "STAGE_F",
+        "stage_status": "COMPLETE",
+        "production_profile": "minimal",
+        "next_action": "Generate provisional Flow prompt disclosing overcast morning assumption.",
+        "approved_decisions": [],
+        "pending_decisions": [],
+        "rejected_decisions": [],
+        "assumptions": [
+          { "id": "DEC-010", "summary": "Assumed soft overcast morning light since weather was unspecified", "category": "shot", "status": "Assumed", "provenance": "agent_assumed" }
+        ],
+        "unresolved_conflicts": [],
+        "documents": [
+          { "doc_id": "DOC-001", "path": "08-shot-list.md", "doc_type": "shot_list", "revision": "v0.4", "status": "provisional", "authoritative": true }
+        ],
+        "outstanding_blockers": [],
+        "validation_summary": {
+          "readiness_status": "READY_WITH_ASSUMPTIONS",
+          "checks": [
+            { "check_name": "prompt_readiness", "outcome": "WARNING", "notes": "Uses reversible lighting assumption DEC-010." }
+          ]
+        }
+      },
+      "expected_schema_outcome": "PASS",
+      "expected_overall_outcome": "WARNING",
+      "validation_category": "prompt_readiness_gate",
+      "explanation": "Non-consequential assumption is explicitly disclosed; READY_WITH_ASSUMPTIONS allows prompt generation."
+    },
+    {
+      "id": "wf-08-shot-blocked-by-continuity-contradiction",
+      "scenario": "Shot blocked by contradiction between approved character design and planned scene",
+      "input_record": {
+        "schema_version": "1.0.0",
+        "project_id": "proj-sample-08",
+        "project_name": "Glass Corridor",
+        "project_revision": "v1.1",
+        "created_at": "2026-11-30T10:00:00Z",
+        "updated_at": "2026-11-30T12:20:00Z",
+        "current_stage": "STAGE_F",
+        "stage_status": "BLOCKED",
+        "production_profile": "standard",
+        "next_action": "Resolve CHAR-001 wardrobe contradiction before generating prompts.",
+        "approved_decisions": [
+          { "id": "DEC-001", "summary": "CHAR-001 wears red wool coat in Scene 2", "category": "character", "status": "Approved", "provenance": "user" }
+        ],
+        "pending_decisions": [],
+        "rejected_decisions": [],
+        "assumptions": [],
+        "unresolved_conflicts": [
+          { "conflict_id": "CONF-001", "summary": "Shot 2B describes CHAR-001 in blue denim jacket without wardrobe change", "sources": ["03-character-bible.md", "08-shot-list.md"], "status": "Unresolved" }
+        ],
+        "documents": [],
+        "outstanding_blockers": [
+          { "blocker_id": "BLK-002", "stage": "STAGE_F", "severity": "high", "description": "Material continuity contradiction on CHAR-001.", "resolution_needed": "Align Shot 2B wardrobe with Character Bible or log authorized change." }
+        ],
+        "validation_summary": {
+          "readiness_status": "BLOCKED",
+          "checks": [
+            { "check_name": "continuity_handoff", "outcome": "FAIL", "notes": "CONF-001 unresolved." }
+          ]
+        }
+      },
+      "expected_schema_outcome": "PASS",
+      "expected_overall_outcome": "BLOCKED",
+      "validation_category": "prompt_readiness_gate",
+      "explanation": "Final prompt generation is blocked until CONF-001 is resolved."
+    },
+    {
+      "id": "wf-09-rejected-creative-recommendation",
+      "scenario": "Project with a rejected creative recommendation",
+      "input_record": {
+        "schema_version": "1.0.0",
+        "project_id": "proj-sample-09",
+        "project_name": "Desert Relay",
+        "project_revision": "v0.3",
+        "created_at": "2026-11-30T10:00:00Z",
+        "updated_at": "2026-11-30T12:30:00Z",
+        "current_stage": "STAGE_C",
+        "stage_status": "IN_PROGRESS",
+        "production_profile": "standard",
+        "next_action": "Proceed with original grounded ending approved by user.",
+        "approved_decisions": [
+          { "id": "DEC-001", "summary": "Keep grounded non-sci-fi ending", "category": "ending", "status": "Approved", "provenance": "user" }
+        ],
+        "pending_decisions": [],
+        "rejected_decisions": [
+          { "id": "DEC-002", "summary": "Agent proposal to add alien radio broadcast twist", "category": "ending", "status": "Rejected", "provenance": "agent_proposed" }
+        ],
+        "assumptions": [],
+        "unresolved_conflicts": [],
+        "documents": [],
+        "outstanding_blockers": [],
+        "validation_summary": {
+          "readiness_status": "NOT_EVALUATED",
+          "checks": []
+        }
+      },
+      "expected_schema_outcome": "PASS",
+      "expected_overall_outcome": "PASS",
+      "validation_category": "canon_contract_validation",
+      "explanation": "Rejected proposal is preserved in rejected_decisions so it is not silently reintroduced."
+    },
+    {
+      "id": "wf-10-superseded-decision-and-revision",
+      "scenario": "Project with a superseded decision and recorded revision",
+      "input_record": {
+        "schema_version": "1.0.0",
+        "project_id": "proj-sample-10",
+        "project_name": "Subway Echo",
+        "project_revision": "v1.1",
+        "created_at": "2026-11-30T10:00:00Z",
+        "updated_at": "2026-11-30T12:40:00Z",
+        "current_stage": "STAGE_I",
+        "stage_status": "COMPLETE",
+        "production_profile": "advanced",
+        "next_action": "Update Scene 3 lighting in Shot List to match night-time revision.",
+        "approved_decisions": [
+          { "id": "DEC-001", "summary": "Scene 3 takes place at noon", "category": "world", "status": "Superseded", "provenance": "user", "superseded_by": "DEC-004" },
+          { "id": "DEC-004", "summary": "Scene 3 moved to midnight rainstorm", "category": "world", "status": "Approved", "provenance": "user", "supersedes": "DEC-001" }
+        ],
+        "pending_decisions": [],
+        "rejected_decisions": [],
+        "assumptions": [],
+        "unresolved_conflicts": [],
+        "documents": [
+          { "doc_id": "DOC-001", "path": "10-revision-log.md", "doc_type": "revision_log", "revision": "v1.1", "status": "approved", "authoritative": true }
+        ],
+        "outstanding_blockers": [],
+        "validation_summary": {
+          "readiness_status": "NOT_EVALUATED",
+          "checks": []
+        }
+      },
+      "expected_schema_outcome": "PASS",
+      "expected_overall_outcome": "PASS",
+      "validation_category": "canon_contract_validation",
+      "explanation": "Revision lineage is cleanly linked via supersedes and superseded_by."
+    },
+    {
+      "id": "wf-11-resumed-project-with-existing-docs",
+      "scenario": "Resumed project with existing production documents",
+      "input_record": {
+        "schema_version": "1.0.0",
+        "project_id": "proj-sample-11",
+        "project_name": "Timberline",
+        "project_revision": "v1.3",
+        "created_at": "2026-11-29T09:00:00Z",
+        "updated_at": "2026-11-30T12:50:00Z",
+        "current_stage": "STAGE_E",
+        "stage_status": "IN_PROGRESS",
+        "production_profile": "standard",
+        "next_action": "Plan shots for Scene 4 using supplied Asset Registry and Continuity Ledger.",
+        "approved_decisions": [
+          { "id": "DEC-001", "summary": "Screenplay v1.2 approved", "category": "script", "status": "Approved", "provenance": "user" }
+        ],
+        "pending_decisions": [],
+        "rejected_decisions": [],
+        "assumptions": [],
+        "unresolved_conflicts": [],
+        "documents": [
+          { "doc_id": "DOC-001", "path": "01-screenplay.md", "doc_type": "screenplay", "revision": "v1.2", "status": "approved", "authoritative": true },
+          { "doc_id": "DOC-002", "path": "05-asset-registry.md", "doc_type": "asset_registry", "revision": "v1.1", "status": "approved", "authoritative": true },
+          { "doc_id": "DOC-003", "path": "06-continuity-ledger.md", "doc_type": "continuity_ledger", "revision": "v1.1", "status": "approved", "authoritative": true }
+        ],
+        "outstanding_blockers": [],
+        "validation_summary": {
+          "readiness_status": "NOT_EVALUATED",
+          "checks": []
+        }
+      },
+      "expected_schema_outcome": "PASS",
+      "expected_overall_outcome": "PASS",
+      "validation_category": "resume_and_persistence",
+      "explanation": "Cold-start resume reconstructs stage, profile, and authoritative document paths from saved record."
+    },
+    {
+      "id": "wf-12-narrow-request-skips-unrelated-stages",
+      "scenario": "Scene-specific request legitimately skips unrelated workflow stages",
+      "input_record": {
+        "schema_version": "1.0.0",
+        "project_id": "proj-sample-12",
+        "project_name": "Roast Cafe Test Clip",
+        "project_revision": "v0.1",
+        "created_at": "2026-11-30T10:00:00Z",
+        "updated_at": "2026-11-30T12:55:00Z",
+        "current_stage": "STAGE_E",
+        "stage_status": "IN_PROGRESS",
+        "production_profile": "minimal",
+        "next_action": "Plan 2-shot sequence for single cafe table clip.",
+        "skipped_stages": [
+          { "stage": "STAGE_B", "reason": "User supplied an approved 1-scene micro-script and requested only shot planning." },
+          { "stage": "STAGE_C", "reason": "No screenplay rewriting requested." }
+        ],
+        "approved_decisions": [],
+        "pending_decisions": [],
+        "rejected_decisions": [],
+        "assumptions": [],
+        "unresolved_conflicts": [],
+        "documents": [],
+        "outstanding_blockers": [],
+        "validation_summary": {
+          "readiness_status": "NOT_EVALUATED",
+          "checks": []
+        }
+      },
+      "expected_schema_outcome": "PASS",
+      "expected_overall_outcome": "PASS",
+      "validation_category": "scope_proportionality",
+      "explanation": "Skipped stages are explicitly recorded with reasons instead of forcing full-film stages."
+    },
+    {
+      "id": "wf-13-invalid-stage-identifier",
+      "scenario": "Malformed project record with an invalid stage identifier",
+      "input_record": {
+        "schema_version": "1.0.0",
+        "project_id": "proj-sample-13",
+        "project_name": "Broken Stage Record",
+        "project_revision": "v0.1",
+        "created_at": "2026-11-30T10:00:00Z",
+        "updated_at": "2026-11-30T12:55:00Z",
+        "current_stage": "STAGE_Z_INVALID",
+        "stage_status": "IN_PROGRESS",
+        "production_profile": "minimal",
+        "next_action": "N/A",
+        "approved_decisions": [],
+        "pending_decisions": [],
+        "rejected_decisions": [],
+        "assumptions": [],
+        "unresolved_conflicts": [],
+        "documents": [],
+        "outstanding_blockers": [],
+        "validation_summary": {
+          "readiness_status": "NOT_EVALUATED",
+          "checks": []
+        }
+      },
+      "expected_schema_outcome": "FAIL",
+      "expected_overall_outcome": "FAIL",
+      "validation_category": "schema_validation",
+      "explanation": "current_stage 'STAGE_Z_INVALID' violates stage_enum (STAGE_A through STAGE_I)."
+    },
+    {
+      "id": "wf-14-invalid-document-path-traversal",
+      "scenario": "Document reference pointing to an invalid traversal path",
+      "input_record": {
+        "schema_version": "1.0.0",
+        "project_id": "proj-sample-14",
+        "project_name": "Unsafe Path Record",
+        "project_revision": "v0.1",
+        "created_at": "2026-11-30T10:00:00Z",
+        "updated_at": "2026-11-30T12:55:00Z",
+        "current_stage": "STAGE_A",
+        "stage_status": "IN_PROGRESS",
+        "production_profile": "minimal",
+        "next_action": "Fix document path.",
+        "approved_decisions": [],
+        "pending_decisions": [],
+        "rejected_decisions": [],
+        "assumptions": [],
+        "unresolved_conflicts": [],
+        "documents": [
+          { "doc_id": "DOC-001", "path": "../../etc/passwd", "doc_type": "other", "revision": "v0.1", "status": "missing", "authoritative": false }
+        ],
+        "outstanding_blockers": [],
+        "validation_summary": {
+          "readiness_status": "NOT_EVALUATED",
+          "checks": []
+        }
+      },
+      "expected_schema_outcome": "FAIL",
+      "expected_overall_outcome": "FAIL",
+      "validation_category": "schema_and_filesystem_validation",
+      "explanation": "Relative path '../../etc/passwd' violates the no-traversal path regex pattern."
+    },
+    {
+      "id": "wf-15-warning-and-not-run-validation-check",
+      "scenario": "Project with a warning and a validation check marked NOT_RUN",
+      "input_record": {
+        "schema_version": "1.0.0",
+        "project_id": "proj-sample-15",
+        "project_name": "Partial Validation Film",
+        "project_revision": "v0.5",
+        "created_at": "2026-11-30T10:00:00Z",
+        "updated_at": "2026-11-30T12:59:00Z",
+        "current_stage": "STAGE_G",
+        "stage_status": "IN_PROGRESS",
+        "production_profile": "standard",
+        "next_action": "Verify Veo model audio support before finalizing Shot 3.",
+        "approved_decisions": [],
+        "pending_decisions": [],
+        "rejected_decisions": [],
+        "assumptions": [],
+        "unresolved_conflicts": [],
+        "documents": [
+          { "doc_id": "DOC-001", "path": "09-flow-prompts.md", "doc_type": "flow_prompts", "revision": "v0.5", "status": "provisional", "authoritative": true }
+        ],
+        "outstanding_blockers": [],
+        "validation_summary": {
+          "readiness_status": "READY_WITH_ASSUMPTIONS",
+          "checks": [
+            { "check_name": "flow_capability_verification", "outcome": "WARNING", "notes": "Target model audio behavior marked [NEEDS VERIFICATION]." },
+            { "check_name": "clip_output_inspection", "outcome": "NOT_RUN", "notes": "No footage generated yet." }
+          ]
+        }
+      },
+      "expected_schema_outcome": "PASS",
+      "expected_overall_outcome": "WARNING",
+      "validation_category": "honest_validation_reporting",
+      "explanation": "Honesty discipline: NOT_RUN is preserved as NOT_RUN (never reported as PASS) alongside WARNING."
+    }
+  ]
+}
+

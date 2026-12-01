@@ -1,0 +1,19 @@
+# End-to-End Filmmaking Workflow Guide
+
+This guide explains how CineForge Director's stages connect from initial intake to post-production handoff and ongoing QA.
+
+| Stage | Purpose | Key Inputs | Principal Outputs | Authoritative Reference |
+| :--- | :--- | :--- | :--- | :--- |
+| **A. Intake & Concept** | Classify intent, select profile (`minimal`/`standard`/`advanced`), critique premise | User idea, notes, or existing script | Project Brief, Concept Assessment | [project-intake-and-brief.md](../references/project-intake-and-brief.md), [film-concept-development-framework.md](../references/film-concept-development-framework.md) |
+| **B. Story & Screenplay** | Logline, beat sheet, outline, screenplay prose, character-voice dialogue | Approved concept / beats | Beat Sheet, Outline, Screenplay Draft | [story-structure-and-outline-development.md](../references/story-structure-and-outline-development.md), [screenplay-drafting-and-formatting.md](../references/screenplay-drafting-and-formatting.md) |
+| **C. Production Bibles** | Lock canonical characters, visual specs, world rules, locations, assets, global state | Approved script / story facts | Character/World/Location Bibles, Asset Registry, Continuity Ledger | [character-bible-and-identity-management.md](../references/character-bible-and-identity-management.md), [global-continuity-management-and-state-tracking.md](../references/global-continuity-management-and-state-tracking.md) |
+| **D. Scene & Shot Planning** | 14-step scene breakdown (`SCN-###`) & purposeful shot lists (`SHT-###`) | Approved script & bibles | Scene Breakdown, Production Brief, Shot List, Shot Records | [scene-breakdown-and-production-planning.md](../references/scene-breakdown-and-production-planning.md), [cinematography-and-shot-planning.md](../references/cinematography-and-shot-planning.md) |
+| **E. Google Flow Prompting** | Convert `SHT-###` into clean copyable prompts + external settings/refs | Shot Records & Capability Ref | Copyable Video Prompts, Prompt Package | [google-flow-prompt-engineering.md](../references/google-flow-prompt-engineering.md), [google-flow-capability-reference.md](../references/google-flow-capability-reference.md) |
+| **F. Sequence Continuity** | Coordinate entry/exit contracts (`CLP-###`, `HND-###`, `SEQ-###`) across clips | Prompt Package & Ledger | Sequence Continuity Map, Clip Handoffs | [cross-clip-continuity-and-sequence-handoff.md](../references/cross-clip-continuity-and-sequence-handoff.md) |
+| **G. Run & Clip Review** | Track attempts (`RUN-###`), register outputs (`GMA-###`), review evidence (`REV-###`) | User-supplied run reports & media | Run Record, Candidate Register, Review Record, Comparison Matrix | [video-generation-run-management.md](../references/video-generation-run-management.md), [generated-clip-review-and-candidate-evaluation.md](../references/generated-clip-review-and-candidate-evaluation.md) |
+| **H. Editorial & Finishing** | Sequence assembly (`EDT-###`), sound (`AUD-###`), color (`LOOK-###`), delivery (`MDS-###`) | Selected candidates & reviews | Editorial Plan, Audio Plan/Cue Sheet, Look Bible, Master Spec | [editorial-planning-and-sequence-assembly.md](../references/editorial-planning-and-sequence-assembly.md), [integrated-post-production-and-master-handoff.md](../references/integrated-post-production-and-master-handoff.md) |
+| **I. QA & Maintenance** | Verify static integrity, functional contracts, cross-stage links, adversarial resilience | Repository files & fixtures | Validation Reports & Test Coverage Matrix | [TESTING_GUIDE.md](TESTING_GUIDE.md), [DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md) |
+
+> [!NOTE]
+> You can enter at any stage when its prerequisites are met (e.g., generating one prompt from an existing approved `SHT-###`). Plans and prompts never imply that external generation, mixing, grading, or export has occurred.
+

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cineforge-director.local/schemas/skill-frontmatter.schema.json",
+  "title": "Agent Skill SKILL.md Frontmatter Schema",
+  "description": "Validates parsed YAML frontmatter objects against the agentskills.io specification (verified 2026-11-30). Semantic, directory-matching, resource-path, and host-extension checks are handled by separate validation layers.",
+  "type": "object",
+  "required": ["name", "description"],
+  "additionalProperties": true,
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Skill identifier: 1-64 chars, lowercase ASCII alphanumeric and single hyphens only, no leading/trailing/consecutive hyphens."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "\\S",
+      "description": "Non-empty summary of what the skill does and when to use it (max 1024 chars)."
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Optional license identifier or reference to a bundled license file."
+    },
+    "compatibility": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "\\S",
+      "description": "Optional environment, platform, package, or network prerequisites (max 500 chars)."
+    },
+    "metadata": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Optional key-value mapping of string keys to string values."
+    },
+    "allowed-tools": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "Optional experimental space-separated list of pre-approved tool names."
+    }
+  }
+}
+

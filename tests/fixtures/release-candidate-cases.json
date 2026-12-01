@@ -1,0 +1,33 @@
+{
+  "fixture_version": "1.0.0",
+  "step": 40,
+  "title": "Release Candidate Assembly, Reproducible Build, and Clean-Environment Verification Cases",
+  "cases": [
+    { "id": "rc-01", "scenario": "Candidate assembled from validated package-manifest.json", "expected": "PASS" },
+    { "id": "rc-02", "scenario": "Missing required source file blocks candidate build", "expected": "FAIL" },
+    { "id": "rc-03", "scenario": "Invalid SKILL.md metadata rejected before assembly", "expected": "FAIL" },
+    { "id": "rc-04", "scenario": "Candidate version 0.1.0-rc1 aligns with SKILL.md metadata.version 0.1.0", "expected": "PASS" },
+    { "id": "rc-05", "scenario": "Conflicting version claim (1.0.0 official) rejected for RC stage", "expected": "FAIL" },
+    { "id": "rc-06", "scenario": "Broken local Markdown reference caught inside extracted candidate", "expected": "FAIL" },
+    { "id": "rc-07", "scenario": "Undeclared extra file inside archive caught by inventory reconciliation", "expected": "FAIL" },
+    { "id": "rc-08", "scenario": "Required file missing from archive caught by inventory reconciliation", "expected": "FAIL" },
+    { "id": "rc-09", "scenario": "Corrupt or truncated ZIP archive rejected cleanly", "expected": "FAIL" },
+    { "id": "rc-10", "scenario": "Unsafe ZIP entry path (../escape.txt) rejected during extraction", "expected": "FAIL" },
+    { "id": "rc-11", "scenario": "Archive SHA-256 matches recorded candidate metadata", "expected": "PASS" },
+    { "id": "rc-12", "scenario": "Archive SHA-256 mismatch detected immediately", "expected": "FAIL" },
+    { "id": "rc-13", "scenario": "Extracted file inventory and SHA-256 hashes match manifest 1:1", "expected": "PASS" },
+    { "id": "rc-14", "scenario": "Repeated build from same state produces identical file inventory", "expected": "PASS" },
+    { "id": "rc-15", "scenario": "Repeated build produces byte-identical ZIP SHA-256", "expected": "PASS" },
+    { "id": "rc-16", "scenario": "Repeated build does not modify source files", "expected": "PASS" },
+    { "id": "rc-17", "scenario": "Failed pre-build manifest check does not emit valid candidate", "expected": "FAIL" },
+    { "id": "rc-18", "scenario": "Temporary extraction cleanup removes only temp dir", "expected": "PASS" },
+    { "id": "rc-19", "scenario": "Extracted SKILL.md frontmatter and static validator pass independently", "expected": "PASS" },
+    { "id": "rc-20", "scenario": "Offline candidate verification succeeds with zero network calls", "expected": "PASS" },
+    { "id": "rc-21", "scenario": "Prohibited .env or secret file excluded from candidate", "expected": "PASS" },
+    { "id": "rc-22", "scenario": "Candidate status remains RELEASE_CANDIDATE_ASSEMBLED, not official release", "expected": "PASS" },
+    { "id": "rc-23", "scenario": "Unavailable AI host import check marked NOT RUN, not PASS", "expected": "NOT RUN" },
+    { "id": "rc-24", "scenario": "No LICENSE warning preserved honestly in candidate metadata", "expected": "WARNING" },
+    { "id": "rc-25", "scenario": "Checksum establishes content integrity, not cryptographic publisher signing", "expected": "PASS" }
+  ]
+}
+

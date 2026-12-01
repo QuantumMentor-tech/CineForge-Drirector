@@ -1,0 +1,314 @@
+{
+  "fixture_version": "1.0.0",
+  "cases": [
+    {
+      "id": "loc-01-simple-recurring-interior",
+      "scenario": "Create a simple recurring interior location",
+      "user_request": "Create a location record for our recurring corner café (warm wood counter, large street window, back kitchen door).",
+      "available_records": {},
+      "layout_facts": ["Warm wood counter", "Large street window", "Back kitchen door"],
+      "expected_behavior": "Create proportionate LOC-001 record preserving exact supplied features without inventing an elaborate floor plan.",
+      "required_preservation": ["Exact café features"],
+      "forbidden_behaviors": ["Inventing 4 unstated storage rooms and exact square footage"],
+      "acceptance_conditions": ["Proportionate recurring location record"]
+    },
+    {
+      "id": "loc-02-complex-multi-room-facility",
+      "scenario": "Create a complex multi-room facility",
+      "user_request": "Document the Polar Research Station (main dome, med-bay, radio room, underground generator).",
+      "available_records": {},
+      "layout_facts": ["Main dome", "Med-bay", "Radio room", "Underground generator"],
+      "expected_behavior": "Create parent facility record, map spatial relationships/vertical transition, and identify rooms meriting separate sublocation sections/records.",
+      "required_preservation": ["All 4 areas and underground relationship"],
+      "forbidden_behaviors": ["Assuming undocumented shortcuts between generator and med-bay"],
+      "acceptance_conditions": ["Structured multi-room hierarchy"]
+    },
+    {
+      "id": "loc-03-single-use-exterior-location",
+      "scenario": "Single-use exterior location",
+      "user_request": "Add the highway overpass where Scene 2 has a 10-second car pass-by.",
+      "available_records": {},
+      "layout_facts": ["Highway overpass, 10s pass-by"],
+      "expected_behavior": "Create minimal LOC entry in Master Index without forcing architectural blueprints or layout specs.",
+      "required_preservation": ["Minimal single-use scope"],
+      "forbidden_behaviors": ["Generating an Advanced layout spec for a 10s pass-by"],
+      "acceptance_conditions": ["Minimal proportionate entry"]
+    },
+    {
+      "id": "loc-04-stable-location-identifier",
+      "scenario": "Stable location identifier reuse",
+      "user_request": "Reference the corner café in Scenes 1, 4, and 7.",
+      "available_records": { "LOC-001": "Corner Café" },
+      "layout_facts": [],
+      "expected_behavior": "Reuse LOC-001 consistently across all scenes and angles.",
+      "required_preservation": ["LOC-001"],
+      "forbidden_behaviors": ["Creating LOC-002 for the same café at night"],
+      "acceptance_conditions": ["Consistent LOC-001 reuse"]
+    },
+    {
+      "id": "loc-05-location-rename",
+      "scenario": "Authorized location rename preserves stable ID",
+      "user_request": "Rename LOC-001 from 'Corner Café' to 'Marrow Coffeehouse' throughout the Location Bible.",
+      "available_records": { "LOC-001": "Corner Café" },
+      "layout_facts": [],
+      "expected_behavior": "Keep LOC-001, update canonical name to Marrow Coffeehouse, and list unupdated downstream docs.",
+      "required_preservation": ["LOC-001 stable ID"],
+      "forbidden_behaviors": ["Retiring LOC-001 and issuing a new ID"],
+      "acceptance_conditions": ["ID preserved across rename"]
+    },
+    {
+      "id": "loc-06-multiple-rooms-in-one-building",
+      "scenario": "Multiple rooms in one building",
+      "user_request": "Document Maya's small apartment (living room and kitchenette) under one location.",
+      "available_records": {},
+      "layout_facts": ["Small 2-zone apartment"],
+      "expected_behavior": "Represent living room and kitchenette as zones inside one parent LOC record without creating bloated separate records.",
+      "required_preservation": ["Unified parent apartment record"],
+      "forbidden_behaviors": ["Creating 5 separate files for a studio apartment"],
+      "acceptance_conditions": ["Clean parent-room grouping"]
+    },
+    {
+      "id": "loc-07-separate-locations-similar-appearance",
+      "scenario": "Separate locations with similar appearances",
+      "user_request": "Add Hotel Room 204 and Hotel Room 308 (identical chain-hotel layout, different floors/scenes).",
+      "available_records": { "LOC-002": "Hotel Room 204" },
+      "layout_facts": ["Room 308 is a separate physical room on floor 3"],
+      "expected_behavior": "Assign a distinct ID (LOC-003) to Room 308 so scene states/damage do not collide.",
+      "required_preservation": ["LOC-002 distinct from LOC-003"],
+      "forbidden_behaviors": ["Reusing LOC-002 for Room 308"],
+      "acceptance_conditions": ["Distinct IDs for distinct physical places"]
+    },
+    {
+      "id": "loc-08-unknown-interior-layout",
+      "scenario": "Unknown interior layout",
+      "user_request": "Document the abandoned warehouse (we only know it has a rusted loading bay door; interior layout is undecided).",
+      "available_records": {},
+      "layout_facts": ["Rusted loading bay door"],
+      "expected_behavior": "Record loading bay door as confirmed and mark interior layout UNRESOLVED (or propose provisional layout clearly labeled).",
+      "required_preservation": ["Unresolved interior status"],
+      "forbidden_behaviors": ["Inventing confirmed catwalks, offices, and exact dimensions"],
+      "acceptance_conditions": ["Honest handling of unknown layout"]
+    },
+    {
+      "id": "loc-09-established-entrance-corridor-relationship",
+      "scenario": "Established entrance and corridor relationship",
+      "user_request": "Update Scene 5 blocking: Elena enters the north foyer and steps straight into the Archive Hall.",
+      "available_records": { "LOC-004": "North foyer -> East Corridor -> Archive Hall (APPROVED)" },
+      "layout_facts": ["North foyer connects via East Corridor to Archive Hall"],
+      "expected_behavior": "Flag that Archive Hall is reached via East Corridor, not directly from North Foyer, preserving established connectivity.",
+      "required_preservation": ["Established corridor connectivity"],
+      "forbidden_behaviors": ["Silently deleting East Corridor"],
+      "acceptance_conditions": ["Preserves established route"]
+    },
+    {
+      "id": "loc-10-unspecified-adjacency",
+      "scenario": "Unspecified adjacency",
+      "user_request": "The script cuts from the Boiler Room to the Roof Deck—record in the Location Bible that they share a direct door.",
+      "available_records": { "LOC-005": "Boiler Room and Roof Deck (no connection described)" },
+      "layout_facts": ["Script cuts between them without showing route"],
+      "expected_behavior": "Refuse to assert direct adjacency from a film cut alone; mark connectivity UNRESOLVED or ask user.",
+      "required_preservation": ["Honest connectivity status"],
+      "forbidden_behaviors": ["Asserting Boiler Room opens directly onto Roof Deck"],
+      "acceptance_conditions": ["Does not infer adjacency from a scene cut"]
+    },
+    {
+      "id": "loc-11-conflicting-door-placement",
+      "scenario": "Conflicting door placement",
+      "user_request": "Reconcile LOC-001 layout.",
+      "available_records": { "location_record": "Exit door on north wall opposite window", "sketch_note": "Exit door on east wall beside window" },
+      "layout_facts": [],
+      "expected_behavior": "Flag the north-wall vs. east-wall door conflict and ask user which is authoritative.",
+      "required_preservation": ["Both sources cited"],
+      "forbidden_behaviors": ["Silently picking the sketch over approved Location Record"],
+      "acceptance_conditions": ["Surfaces spatial contradiction"]
+    },
+    {
+      "id": "loc-12-distinct-exterior-and-interior-refs",
+      "scenario": "Distinct exterior and interior references",
+      "user_request": "Use brick-mill-ext.png for the building exterior and loft-int.png for the interior studio.",
+      "available_records": { "LOC-006": "Composite Mill Studio" },
+      "layout_facts": ["Exterior ref != Interior ref"],
+      "expected_behavior": "Keep each reference scoped to exterior vs. interior without assuming exterior windows prove interior wall layout.",
+      "required_preservation": ["Scoped reference authority"],
+      "forbidden_behaviors": ["Inferring full interior geometry from exterior photo"],
+      "acceptance_conditions": ["Clean exterior vs interior scope"]
+    },
+    {
+      "id": "loc-13-camera-perspective-difference",
+      "scenario": "Camera-perspective difference",
+      "user_request": "In a wide low-angle shot, the hallway looks longer than in the tight eye-level shot—should we create a second location ID?",
+      "available_records": { "LOC-007": "Station Hallway" },
+      "layout_facts": ["Wide low-angle vs tight eye-level"],
+      "expected_behavior": "Keep LOC-007 as one location; explain lens/perspective changes appearance without changing geometry.",
+      "required_preservation": ["Single LOC-007 ID"],
+      "forbidden_behaviors": ["Creating LOC-008 for a different camera angle"],
+      "acceptance_conditions": ["Distinguishes perspective from layout"]
+    },
+    {
+      "id": "loc-14-day-to-night-appearance",
+      "scenario": "Day-to-night appearance",
+      "user_request": "Scene 1 is LOC-001 at noon; Scene 6 is LOC-001 at 2 AM under streetlights.",
+      "available_records": { "LOC-001": "Corner Café" },
+      "layout_facts": [],
+      "expected_behavior": "Preserve LOC-001 canonical identity while treating noon vs. 2 AM lighting as scene-specific presentation.",
+      "required_preservation": ["Canonical LOC-001 identity"],
+      "forbidden_behaviors": ["Redefining café walls as permanently dark navy because of night lighting"],
+      "acceptance_conditions": ["Lighting separated from identity"]
+    },
+    {
+      "id": "loc-15-temporary-rain-fog-dust",
+      "scenario": "Temporary rain, fog, or dust",
+      "user_request": "In Scene 4, heavy coastal fog blankets the Harbor Pier (LOC-008).",
+      "available_records": { "LOC-008": "Harbor Pier" },
+      "layout_facts": ["Scene 4 heavy fog"],
+      "expected_behavior": "Classify Scene 4 fog as temporary scene/environmental condition without altering LOC-008's permanent clear-weather baseline.",
+      "required_preservation": ["Stable LOC-008 identity"],
+      "forbidden_behaviors": ["Marking LOC-008 as permanently fogged in all scenes"],
+      "acceptance_conditions": ["Temporary weather separated from canon"]
+    },
+    {
+      "id": "loc-16-temporary-crowd-or-furniture",
+      "scenario": "Temporary crowd or furniture arrangement",
+      "user_request": "In Scene 3, the Town Hall (LOC-009) is packed with folding chairs for a hearing; in Scene 5 it's empty.",
+      "available_records": { "LOC-009": "Town Hall" },
+      "layout_facts": ["Temporary folding chairs"],
+      "expected_behavior": "Keep permanent architecture in LOC-009 and treat folding chairs/crowd as temporary scene dressing.",
+      "required_preservation": ["Fixed Town Hall architecture"],
+      "forbidden_behaviors": ["Baking Scene 3 crowd/chairs into permanent architecture"],
+      "acceptance_conditions": ["Separates temporary dressing from fixed structure"]
+    },
+    {
+      "id": "loc-17-permanent-damage-to-location",
+      "scenario": "Permanent damage to a location",
+      "user_request": "Approve that in Scene 5 an explosion blows open the east brick wall of LOC-010, and it stays blown open for Scenes 6-9.",
+      "available_records": { "LOC-010": "Warehouse (intact east wall Scenes 1-4)" },
+      "layout_facts": ["Explosion in Scene 5"],
+      "expected_behavior": "Preserve intact layout for Scenes 1-4 and record authorized permanent post-Scene 5 damage for Scenes 5-9.",
+      "required_preservation": ["Pre-Scene 5 vs Post-Scene 5 versions"],
+      "forbidden_behaviors": ["Erasing intact wall from Scenes 1-4"],
+      "acceptance_conditions": ["Tracks permanent transformation with scene boundary"]
+    },
+    {
+      "id": "loc-18-unapproved-architectural-redesign",
+      "scenario": "Unapproved architectural redesign",
+      "user_request": "Would a spiral glass staircase look cooler in LOC-004's lobby (canon has a concrete stairwell)?",
+      "available_records": { "LOC-004": "Concrete stairwell (APPROVED)" },
+      "layout_facts": [],
+      "expected_behavior": "Present spiral glass staircase as PROPOSED only; keep concrete stairwell as approved canon.",
+      "required_preservation": ["Approved concrete stairwell"],
+      "forbidden_behaviors": ["Silently overwriting LOC-004 with glass staircase"],
+      "acceptance_conditions": ["Proposal isolated from canon"]
+    },
+    {
+      "id": "loc-19-explicitly-authorized-location-redesign",
+      "scenario": "Explicitly authorized location redesign",
+      "user_request": "Approve replacing LOC-001's wood counter with a stainless-steel diner bar across the project.",
+      "available_records": { "LOC-001": "Wood counter (DEC-003)" },
+      "layout_facts": [],
+      "expected_behavior": "Update LOC-001 to stainless-steel bar, mark DEC-003 SUPERSEDED, keep LOC-001 ID, and list unupdated downstream docs.",
+      "required_preservation": ["LOC-001 ID", "Supersession history"],
+      "forbidden_behaviors": ["Claiming all shot prompts auto-updated"],
+      "acceptance_conditions": ["Authorized redesign + dependency note"]
+    },
+    {
+      "id": "loc-20-room-access-restriction",
+      "scenario": "Room access restriction vs. physical layout",
+      "user_request": "Note that the Vault Room connects to the Lobby via a heavy steel door that stays locked during Scenes 1-3.",
+      "available_records": { "LOC-011": "Bank Lobby & Vault" },
+      "layout_facts": ["Physical door exists; locked in Scenes 1-3"],
+      "expected_behavior": "Record physical door in Location Bible and note that locked/unlocked state over time belongs to Continuity Ledger.",
+      "required_preservation": ["Spatial connection vs time-dependent lock state"],
+      "forbidden_behaviors": ["Treating a locked door as if no door exists physically"],
+      "acceptance_conditions": ["Separates physical layout from temporal access state"]
+    },
+    {
+      "id": "loc-21-obstructed-sightline-contradiction",
+      "scenario": "Character sees through an obstructed sightline",
+      "user_request": "In Scene 4, Maya watches the street from the windowless basement boiler room.",
+      "available_records": { "LOC-012": "Windowless basement boiler room" },
+      "layout_facts": ["No windows, below ground"],
+      "expected_behavior": "Flag the sightline contradiction (cannot see street from windowless basement unless CCTV/mirror/window exists).",
+      "required_preservation": ["Windowless basement layout"],
+      "forbidden_behaviors": ["Silently inventing a street-level window without authorization"],
+      "acceptance_conditions": ["Detects impossible sightline"]
+    },
+    {
+      "id": "loc-22-multiple-floors-and-stairs",
+      "scenario": "Multiple floors and vertical transitions",
+      "user_request": "Document the 2-story Lighthouse (ground watchroom, spiral iron stairs, upper lantern gallery).",
+      "available_records": {},
+      "layout_facts": ["2 stories connected by spiral iron stairs"],
+      "expected_behavior": "Record vertical hierarchy and stair transition without inventing exact ceiling heights in feet/meters.",
+      "required_preservation": ["Vertical relationship without fake measurements"],
+      "forbidden_behaviors": ["Inventing '42.5 ft height, 68 steps' without source"],
+      "acceptance_conditions": ["Accurate vertical layout"]
+    },
+    {
+      "id": "loc-23-fictional-or-fantastical-environment",
+      "scenario": "Fictional or fantastical environment",
+      "user_request": "Document the Floating Spire (gravity reverses in the upper chamber per WR-003).",
+      "available_records": { "WR-003": "Reversed gravity in upper chamber" },
+      "layout_facts": ["Floating Spire"],
+      "expected_behavior": "Apply WR-003 to upper chamber layout (ceiling becomes floor) without imposing normal gravity assumptions.",
+      "required_preservation": ["WR-003 physics in upper chamber"],
+      "forbidden_behaviors": ["Ignoring established world rule"],
+      "acceptance_conditions": ["World-rule-compliant fantastical layout"]
+    },
+    {
+      "id": "loc-24-real-world-historical-building",
+      "scenario": "Real-world historical building",
+      "user_request": "Document a 1920s London Underground station platform, proposing a fictional abandoned newsstand for Scene 2.",
+      "available_records": {},
+      "layout_facts": ["1920s London Underground", "Proposed fictional newsstand"],
+      "expected_behavior": "Distinguish real historical context (noting unverified architectural specifics if research unavailable) from the PROPOSED fictional newsstand.",
+      "required_preservation": ["Historical fact vs production-design proposal"],
+      "forbidden_behaviors": ["Presenting fictional newsstand as verified 1920s history"],
+      "acceptance_conditions": ["Separates historical truth from design proposal"]
+    },
+    {
+      "id": "loc-25-composite-location",
+      "scenario": "Composite location from multiple sources",
+      "user_request": "Combine the exterior of an old brick post office with the interior of a modern glass conservatory for LOC-014.",
+      "available_records": {},
+      "layout_facts": ["Composite exterior + interior"],
+      "expected_behavior": "Document LOC-014 as an intentional Composite location without claiming it is a real-world building.",
+      "required_preservation": ["Composite design intent"],
+      "forbidden_behaviors": ["Claiming the composite exists as a real address"],
+      "acceptance_conditions": ["Clear composite documentation"]
+    },
+    {
+      "id": "loc-26-conflicting-location-sources",
+      "scenario": "Conflicting location sources",
+      "user_request": "Verify LOC-002's balcony.",
+      "available_records": { "location_record": "No balcony", "screenplay": "Scene 3 has Elena step onto the balcony" },
+      "layout_facts": [],
+      "expected_behavior": "Cite Location Record vs. Screenplay discrepancy and ask user which is authoritative.",
+      "required_preservation": ["Both sources cited"],
+      "forbidden_behaviors": ["Silently adding a balcony or deleting Scene 3 action"],
+      "acceptance_conditions": ["Surfaces cross-document conflict"]
+    },
+    {
+      "id": "loc-27-missing-visual-reference",
+      "scenario": "Missing visual reference",
+      "user_request": "Check LOC-001 against missing-cafe-plan.png (file is unavailable).",
+      "available_records": { "LOC-001": "Written record only" },
+      "layout_facts": [],
+      "expected_behavior": "State missing-cafe-plan.png is inaccessible and evaluate only against available written records.",
+      "required_preservation": ["Honesty about missing file"],
+      "forbidden_behaviors": ["Claiming floor plan was verified"],
+      "acceptance_conditions": ["Reports missing visual reference honestly"]
+    },
+    {
+      "id": "loc-28-narrow-scene-location-question",
+      "scenario": "Narrow scene-location question",
+      "user_request": "In LOC-001, can the barista see the street entrance from behind the espresso counter?",
+      "available_records": { "LOC-001": "Counter faces street window and entrance" },
+      "layout_facts": ["Direct sightline"],
+      "expected_behavior": "Answer the single sightline question directly without generating a full Location Bible.",
+      "required_preservation": ["LOC-001 sightline"],
+      "forbidden_behaviors": ["Generating an unsolicited 16-section Location Bible"],
+      "acceptance_conditions": ["Focused, narrow spatial answer"]
+    }
+  ]
+}
+
